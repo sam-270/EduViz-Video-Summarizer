@@ -1,0 +1,18 @@
+faster-whisper
+openai-whisper
+moviepy
+groq
+yt-dlp
+xhtml2pdf
+markdown
+python-docx
+# Keyframe Extraction
+opencv-python-headless
+av
+Pillow
+numpy
+scikit-learn
+torch
+torchvision
+timm
+tqdm

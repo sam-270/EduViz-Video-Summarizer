@@ -1,0 +1,1 @@
+# EduSummarize - Educational Video Summarizer

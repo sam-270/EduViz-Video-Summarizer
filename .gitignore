@@ -1,0 +1,30 @@
+# Environments
+.env
+venv/
+env/
+.venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+*.pth
+*.pt
+
+# Project Specific Data/Outputs
+input_videos/
+summaries/
+temp_yt_video/
+*.db
+*.sqlite3
+evaluation_report.json
+
+# Streamlit
+.streamlit/credentials.toml
+.streamlit/secrets.toml
+
+# OS
+.DS_Store
+Thumbs.db
