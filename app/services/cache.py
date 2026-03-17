@@ -41,13 +41,20 @@ def _make_local_key(file_path: str) -> str:
     return hashlib.md5(raw.encode()).hexdigest()[:16]
 
 
-def get_cache_key(video_path: str, is_youtube: bool = False) -> str:
-    """Generate a unique cache key for a video."""
+def get_cache_key(video_path: str, is_youtube: bool = False, features: dict = None) -> str:
+    """Generate a unique cache key for a video and selected AI features."""
+    base_key = ""
     if is_youtube:
         yt_id = _extract_youtube_id(video_path)
-        if yt_id:
-            return f"yt_{yt_id}"
-    return f"local_{_make_local_key(video_path)}"
+        base_key = f"yt_{yt_id}" if yt_id else f"local_{_make_local_key(video_path)}"
+    else:
+        base_key = f"local_{_make_local_key(video_path)}"
+        
+    if features:
+        feature_str = str(sorted(features.items()))
+        feature_hash = hashlib.md5(feature_str.encode()).hexdigest()[:8]
+        return f"{base_key}_{feature_hash}"
+    return base_key
 
 
 def get_cached_result(cache_key: str) -> dict | None:
@@ -131,3 +138,32 @@ def clear_cache() -> int:
                if os.path.isdir(os.path.join(CACHE_DIR, d))]
     shutil.rmtree(CACHE_DIR, ignore_errors=True)
     return len(entries)
+
+
+def get_all_cached_videos() -> list:
+    """Return a list of dicts with cache_key and video_title for the UI."""
+    if not os.path.exists(CACHE_DIR):
+        return []
+    
+    entries = []
+    for d in os.listdir(CACHE_DIR):
+        cache_path = os.path.join(CACHE_DIR, d)
+        meta_path = os.path.join(cache_path, "result.json")
+        if os.path.isdir(cache_path) and os.path.exists(meta_path):
+            try:
+                with open(meta_path, "r", encoding="utf-8") as f:
+                    data = json.load(f)
+                    title = data.get("video_title", "Unknown Video")
+                    entries.append({"key": d, "title": title})
+            except Exception:
+                pass
+    return entries
+
+
+def delete_cache(cache_key: str) -> bool:
+    """Delete a specific cache entry by key."""
+    cache_path = os.path.join(CACHE_DIR, cache_key)
+    if os.path.exists(cache_path) and os.path.isdir(cache_path):
+        shutil.rmtree(cache_path, ignore_errors=True)
+        return True
+    return False

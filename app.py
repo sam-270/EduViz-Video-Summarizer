@@ -408,13 +408,24 @@ with st.sidebar:
         from app.services import cache as result_cache
         cache_dir = result_cache.CACHE_DIR
         if os.path.isdir(cache_dir):
-            entries = [d for d in os.listdir(cache_dir) if os.path.isdir(os.path.join(cache_dir, d))]
-            st.caption(f"{len(entries)} cached video(s)")
+            entries = result_cache.get_all_cached_videos()
+            if entries:
+                st.caption(f"{len(entries)} cached video(s)")
+                for entry in entries:
+                    cols = st.columns([8, 2])
+                    cols[0].write(f"📄 {entry['title']}")
+                    if cols[1].button("🗑️", key=f"del_{entry['key']}", help="Delete this video's cache"):
+                        result_cache.delete_cache(entry['key'])
+                        st.toast(f"Deleted cache: {entry['title']}", icon="🗑️")
+                        st.rerun()
+                st.markdown("---")
+            else:
+                st.caption("Cache is empty.")
         else:
             entries = []
             st.caption("Cache is empty.")
         
-        if st.button("🗑️ Clear All Cache", use_container_width=True, type="secondary"):
+        if entries and st.button("🗑️ Clear All Cache", use_container_width=True, type="secondary"):
             count = result_cache.clear_cache()
             st.toast(f"Cleared {count} cached result(s).", icon="🗑️")
             st.rerun()
@@ -450,8 +461,16 @@ if st.session_state.processing:
         st.session_state.is_youtube = False
     
     # ── CHECK CACHE FIRST ──
+    features_dict = {
+        "summary": gen_summary,
+        "mcqs": gen_mcqs,
+        "formulas": gen_formulas,
+        "concept_map": gen_concept_map,
+        "keyframes": gen_keyframes,
+        "video_type": video_type
+    }
     is_yt = input_choice == "YouTube URL"
-    cache_key = result_cache.get_cache_key(actual_video_path, is_youtube=is_yt)
+    cache_key = result_cache.get_cache_key(actual_video_path, is_youtube=is_yt, features=features_dict)
     cached = result_cache.get_cached_result(cache_key)
     
     if cached:
@@ -590,39 +609,58 @@ elif st.session_state.processed_data:
             st.caption("Ask questions about this lecture.")
             st.markdown("---")
             
-            # Display chat history
-            for msg in st.session_state.messages:
-                with st.chat_message(msg["role"]):
-                    st.markdown(msg["content"])
-                    
-            # Chat input
-            if prompt := st.chat_input("E.g., Can you explain the algorithm mentioned at 2:15?"):
-                # Append user prompt to history
+            # 1. Chat input pinned at the top of the chat area
+            prompt = st.chat_input("E.g., Can you explain the algorithm mentioned at 2:15?")
+            
+            if prompt:
                 st.session_state.messages.append({"role": "user", "content": prompt})
-                with st.chat_message("user"):
-                    st.markdown(prompt)
-                    
-                # Stream assistant response
-                with st.chat_message("assistant"):
-                    from app.services import chat as chat_service
-                    from app import config
-                    
-                    transcript = data.get("transcript", "")
-                    # We pass all messages EXCEPT the one we just appended so the AI gets history + new prompt
-                    chat_history_for_api = st.session_state.messages[:-1]
-                    
-                    response_stream = chat_service.ask_question_stream(
-                        api_key=config.GROQ_CHAT_API_KEY,
-                        model=config.GROQ_CHAT_MODEL,
-                        transcript=transcript,
-                        chat_history=chat_history_for_api,
-                        user_query=prompt
-                    )
-                    
-                    full_response = st.write_stream(response_stream)
+
+            st.markdown("<br>", unsafe_allow_html=True) # visual spacing
+
+            # 2. Group messages into Question-Answer pairs so we can reverse their order
+            msgs = st.session_state.messages
+            pairs = []
+            i = 0
+            while i < len(msgs):
+                if msgs[i]["role"] == "user":
+                    if i + 1 < len(msgs) and msgs[i+1]["role"] == "assistant":
+                        pairs.append((msgs[i], msgs[i+1]))
+                        i += 2
+                    else:
+                        pairs.append((msgs[i], None))
+                        i += 1
+                else:
+                    pairs.append((None, msgs[i]))
+                    i += 1
+
+            # 3. Render pairs in reverse chronological order (Newest at the top)
+            for p_user, p_assistant in reversed(pairs):
+                if p_user:
+                    with st.chat_message("user"):
+                        st.markdown(p_user["content"])
                 
-                # Append assistant response to history
-                st.session_state.messages.append({"role": "assistant", "content": full_response})
+                if p_assistant:
+                    with st.chat_message("assistant"):
+                        st.markdown(p_assistant["content"])
+                elif p_user and prompt and p_user["content"] == prompt:
+                    # Stream new assistant response directly below the new question
+                    with st.chat_message("assistant"):
+                        from app.services import chat as chat_service
+                        from app import config
+                        
+                        transcript = data.get("transcript", "")
+                        api_history = st.session_state.messages[:-1]
+                        
+                        response_stream = chat_service.ask_question_stream(
+                            api_key=config.GROQ_CHAT_API_KEY,
+                            model=config.GROQ_CHAT_MODEL,
+                            transcript=transcript,
+                            chat_history=api_history,
+                            user_query=prompt
+                        )
+                        full_response = st.write_stream(response_stream)
+                        # Append to state so it's present on next rerun
+                        st.session_state.messages.append({"role": "assistant", "content": full_response})
 
         # ─── 🃏 Quick Review (Flashcards) ───
         if data.get("mcqs"):

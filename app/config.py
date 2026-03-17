@@ -3,7 +3,10 @@ Configuration settings for EduSummarize.
 All settings in one place — easy to modify.
 """
 import os
+from dotenv import load_dotenv
 
+# Load environment variables from .env file (if running locally)
+load_dotenv()
 
 # ==================== LLM API ====================
 

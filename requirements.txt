@@ -16,3 +16,6 @@ torch
 torchvision
 timm
 tqdm
+
+# Environment Variables
+python-dotenv
