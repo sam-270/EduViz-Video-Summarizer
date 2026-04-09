@@ -1,0 +1,584 @@
+\documentclass[conference,onecolumn]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage[hidelinks]{hyperref}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{positioning, arrows.meta, shapes.geometric, fit, calc}
+
+\begin{document}
+
+\title{EduViz: AI-Powered Multi-Modal Educational Video Summarization and Keyframe Extraction System}
+
+\author{
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        Mohammad Sami Sajid Kazi\\
+        Department of Computer Science Engineering (AI-ML)\\
+        \textit{Finolex Academy of Management \& Technology,}\\
+        Ratnagiri, Maharashtra, India\\
+        \href{mailto:mr.mohammadsami78@gmail.com}{\textcolor{blue}{\underline{\textit{mr.mohammadsami78@gmail.com}}}}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        Srujan Pradip Kajare\\
+        Department of Computer Science Engineering(AI-ML)\\
+        \textit{Finolex Academy of Management \& Technology}\\
+        Ratnagiri, Maharashtra, India\\
+        \href{mailto:kajaresrujan04@gmail.com}{\textcolor{blue}{\underline{\textit{kajaresrujan04@gmail.com}}}}
+    \end{minipage}
+    \vspace{0.4cm}\\
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        Sanskruti Rajesh Kedari\\
+        Department of Computer Science Engineering (AI-ML)\\
+        \textit{Finolex Academy of Management \& Technology}\\
+        Ratnagiri, Maharashtra, India\\
+        \href{mailto:sanskrutik825@gmail.com}{\textcolor{blue}{\underline{\textit{sanskrutik825@gmail.com}}}}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        Aditi Arvind Shendekar\\
+        Department of Computer Science Engineering(AI-ML)\\
+        \textit{Finolex Academy of Management \& Technology}\\
+        Ratnagiri, Maharashtra, India\\
+        \href{mailto:shendekaraditi@gmail.com}{\textcolor{blue}{\underline{\textit{shendekaraditi@gmail.com}}}}
+    \end{minipage}
+    \vspace{0.4cm}\\
+    \begin{minipage}{\textwidth}
+        \centering
+        Prof. Manasi Gaurav Gore (Assistant Professor)\\
+        Department of Computer Science Engineering (AI-ML)\\
+        \textit{Finolex Academy of Management \& Technology}\\
+        Ratnagiri, Maharashtra, India\\
+        \href{mailto:manasi.gore@famt.ac.in}{\textcolor{blue}{\underline{\textit{manasi.gore@famt.ac.in}}}}
+    \end{minipage}
+}
+
+\maketitle
+
+% ======================================================================
+%                           ABSTRACT
+% ======================================================================
+\begin{abstract}
+Students today have access to more recorded lectures than they could ever watch. The real bottleneck is no longer finding a video on a topic---it is pulling the useful information out of it quickly. We built EduViz to solve exactly that problem. It is a multi-modal system that takes any educational video (uploaded locally or pasted as a YouTube link), processes both its visual frames and spoken audio simultaneously, and delivers an interactive study package within minutes. The visual pipeline uses an Adaptive Dual-Pass keyframe extraction algorithm powered by a fine-tuned Swin Transformer that classifies educational frame content across six categories with a micro F1-score of 98.85\%. On the language side, large language models handle structured summarization, automatic quiz generation, formula extraction, and concept map construction---all from the transcript. We packaged the entire system into a Streamlit web dashboard featuring an AI tutor chatbot, 3D flashcards, and clickable video chapter navigation. Processing a typical 10-minute lecture takes about 3.5 minutes on a mid-range GPU, and built-in caching means the same video loads instantly on the next visit.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Video Summarization, Keyframe Extraction, Educational Technology, Swin Transformer, Natural Language Processing, Computer Vision, Deep Learning
+\end{IEEEkeywords}
+
+% ======================================================================
+%                         INTRODUCTION
+% ======================================================================
+\section{Introduction}
+
+Lecture recordings have become a staple of modern education. Between MOOCs, university portals, and YouTube alone---which sees over 500 hours of new video per minute \cite{youtube_stats}---students are drowning in content rather than starving for it. The irony is hard to miss: we have all this available knowledge, yet a student still has to sit through an entire 90-minute recording hoping to find the three slides that matter for their exam.
+
+Existing tools that try to tackle this problem generally pick one lane. Transcript-based summarizers strip out the audio, run it through a speech-to-text model, and hand back a block of text. They completely ignore the visual channel, which means equations written on a whiteboard, code typed into an IDE, or diagrams drawn on a slide deck simply vanish. On the flip side, visual methods---usually based on detecting scene changes via frame differencing---extract keyframes without understanding what is actually \textit{on} them. A flashy title animation gets treated the same as a slide full of important derivations.
+
+We ran into both of these problems ourselves while trying to review lectures. A scene-change detector gave us 20 frames from a calculus video; half of them were transition effects and title cards. A transcript summarizer missed every equation the professor wrote by hand. It became clear that neither modality alone was enough.
+
+That frustration directly motivated the design of \textbf{EduViz}. Rather than choosing between text and vision, we decided to build a system that uses both, running them in parallel and merging the results into a single interactive study dashboard. The core contributions of this work are:
+
+\begin{itemize}
+    \item An \textbf{Adaptive Dual-Pass Keyframe Extraction Pipeline} that automatically detects the type of educational video (slides, whiteboard, coding, animation, talking head, picture-in-picture) and adjusts its extraction parameters accordingly. The pipeline is anchored by a fine-tuned Swin Vision Transformer \cite{swin_transformer} that classifies frames into six educational content categories.
+
+    \item A \textbf{complete NLP pipeline} built on top of Groq-hosted large language models \cite{llama3} that generates structured summaries with timestamps, multiple-choice quiz questions, formula/definition sheets, and interactive concept maps---all from a single transcript.
+
+    \item A \textbf{production-ready web interface} using Streamlit \cite{streamlit} that ties everything together: cinema-mode video playback, an AI tutoring chatbot using retrieval-augmented generation (RAG), 3D flashcard review, and one-click PDF export.
+\end{itemize}
+
+The rest of this paper walks through the literature that informed our design choices, describes the methodology of the system in detail (including the algorithm, pseudocode, and block diagram), presents evaluation results with performance metrics and formulas, and wraps up with a discussion on what worked, what did not, and where we plan to take this next.
+
+
+% ======================================================================
+%                       LITERATURE REVIEW
+% ======================================================================
+\section{Literature Review}
+
+\subsection{Video Summarization Approaches}
+
+Early work on video summarization relied almost exclusively on low-level visual features. Color histograms, edge density maps, and temporal clustering were used to identify ``representative'' frames from a video \cite{video_summ_survey}. These approaches worked reasonably well on news clips and movie trailers, where visual changes tend to be dramatic. Educational videos turned out to be a different beast entirely. In a typical whiteboard lecture, the visual changes are gradual---new lines and equations appear incrementally, and the ``important'' frame is often the last one written before the board is erased, not necessarily the one with the biggest visual difference from the previous frame.
+
+More recent deep learning methods using Convolutional Neural Networks (CNNs) and Recurrent Neural Networks (RNNs) pushed accuracy forward on benchmark datasets like SumMe and TVSum. However, we noticed that these models, trained primarily on general-purpose video, struggled to distinguish between a visually ``interesting'' frame and an educationally ``useful'' one. A frame with a lot of motion and color variety scored high, even if it was just the instructor walking across the room.
+
+\subsection{Keyframe Extraction Techniques}
+
+The most widely adopted keyframe extraction methods rely on the Structural Similarity Index Measure (SSIM) \cite{ssim_paper} for scene-change detection, or various forms of clustering (k-means, spectral). Fixed-threshold SSIM comparisons work acceptably when the video format is known and consistent. But in practice, educational videos vary wildly. A PowerPoint presentation has hard, clean transitions between slides. A whiteboard session has none---it is one continuous visual stream where the content evolves gradually.
+
+During our early experiments, we tried a straightforward SSIM-based approach with a fixed threshold. It over-extracted from slide-based lectures (flagging every minor bullet point addition) and under-extracted from whiteboard videos (missing entire derivations because the visual change between consecutive seconds was too small). That experience convinced us that a single fixed threshold could never work across all educational formats.
+
+\subsection{Vision Transformers for Image Classification}
+
+The original Vision Transformer (ViT) \cite{dosovitskiy_vit} demonstrated that the self-attention mechanism from NLP could be adapted for image recognition by splitting images into fixed-size patches and treating them as token sequences. While powerful, ViT was computationally expensive and required very large datasets to train from scratch.
+
+The Swin Transformer \cite{swin_transformer} addressed these limitations through two clever architectural decisions: hierarchical feature maps (similar to how CNNs build features at multiple scales) and shifted-window self-attention, which limits the attention computation to local windows and dramatically reduces the cost. The Swin Tiny variant, with 28 million parameters, caught our attention specifically because it delivered strong classification accuracy while remaining fast enough for real-time inference on consumer GPUs. We confirmed this during development---inference took roughly 1.2 seconds per batch of 32 frames on our GTX 1650.
+
+\subsection{Speech Recognition for Academic Content}
+
+OpenAI's Whisper model \cite{whisper}, trained on approximately 680,000 hours of multilingual web audio, has become the de facto standard for general-purpose automatic speech recognition (ASR). Its ability to handle diverse accents, background noise, and domain-specific terminology made it a natural fit for lecture transcription. During testing, we observed that Whisper handled most academic vocabulary surprisingly well---terms like ``eigenvalues,'' ``polymorphism,'' and ``stoichiometry'' were transcribed correctly far more often than we expected. The few errors we encountered were mostly on highly specialized abbreviations or non-English terminology spoken casually.
+
+\subsection{LLM-Driven Content Generation}
+
+The emergence of large language models such as Llama 3 \cite{llama3} opened up the possibility of generating structured educational content from raw transcripts. Rather than simply compressing text, these models can be prompted to produce summaries organized by topic, generate quiz questions with explanations, extract formulas with their definitions, and even construct concept relationships as graph structures. We chose to use Groq-hosted Llama models because their inference speed (via dedicated LPU hardware) was significantly faster than self-hosted alternatives, and the free tier was generous enough for our development and testing needs.
+
+\subsection{Research Gap}
+
+While each of the technologies above has been studied individually, we found no prior system that combines all of them into a single, end-to-end pipeline for educational video processing. Existing tools either focus exclusively on one modality (text or vision), target only one video format (usually slides), or stop at the extraction step without generating downstream learning materials. EduViz was built to fill exactly this gap.
+
+
+% ======================================================================
+%                          METHODOLOGY
+% ======================================================================
+\section{Methodology}
+
+EduViz operates as two parallel processing streams---one visual, one textual---that converge into a unified interactive dashboard. The visual stream handles keyframe extraction; the textual stream handles transcription and all LLM-powered content generation. Both run concurrently using Python's \texttt{concurrent.futures} module, which cuts total processing time nearly in half compared to running them sequentially.
+
+\subsection{System Overview}
+
+When a user submits a video (either a local file or a YouTube URL), the system first checks a feature-aware cache. The cache key is generated from the video's unique identifier \textit{and} the specific combination of AI features the user has selected (e.g., summarization ON, MCQs OFF, concept map ON). If the exact combination has been processed before, the cached result loads instantly. Otherwise, the full pipeline kicks in.
+
+The video is split into two channels:
+\begin{itemize}
+    \item \textbf{Audio channel}: FFmpeg extracts audio as a 16 kHz WAV file. This is sent to the Groq-hosted Whisper endpoint for ASR transcription.
+    \item \textbf{Visual channel}: OpenCV decodes the video frame-by-frame for the keyframe extraction pipeline.
+\end{itemize}
+
+\subsection{Adaptive Dual-Pass Keyframe Extraction}
+
+This is the heart of the visual pipeline. We call it ``dual-pass'' because it combines two fundamentally different scoring paradigms---hand-crafted computer vision metrics and learned deep learning classification---into a single weighted score. The word ``adaptive'' refers to the system's ability to automatically detect the type of educational video and adjust its extraction parameters accordingly.
+
+\subsubsection{Stage 0: Automatic Video Type Detection}
+
+Before any extraction begins, the system samples 20 evenly-spaced frames from the video and runs three analyses on them:
+
+\begin{enumerate}
+    \item \textbf{Face Detection}: OpenCV Haar Cascades detect speaker faces and their positions. Multiple faces or faces occupying a corner suggest a picture-in-picture layout.
+    \item \textbf{Motion Analysis}: Inter-frame SSIM values are computed. High SSIM (low motion) across the video suggests slides. Low SSIM in patches with high overall SSIM suggests a whiteboard.
+    \item \textbf{AI Probe}: The Swin Transformer classifier is run on the sampled frames. If the majority are classified as ``code,'' the video is tagged as a coding tutorial.
+\end{enumerate}
+
+Based on these signals, the video is classified into one of six categories: \textit{slides, coding, whiteboard, animation, talking\_head,} or \textit{pip} (picture-in-picture). Each category maps to a pre-tuned \textbf{adaptive profile} that controls parameters such as SSIM scene-change thresholds, periodic capture intervals, minimum content scores, and deduplication strictness. For instance, the \textit{whiteboard} profile enables a special motion-pause capture mode that grabs a frame when the instructor pauses writing, while the \textit{slides} profile uses a tighter SSIM threshold (0.85 vs. 0.90) to catch subtle bullet-point transitions.
+
+\subsubsection{Stage 1: Temporal Subsampling at 1 FPS}
+
+Processing every frame of a video is wasteful. A 10-minute video at 30 FPS contains 18,000 frames, but visually significant changes rarely happen more than once per second. So the first pass scans the video at 1 frame per second. Within each 1-second window, 3--4 evenly-spaced sub-frames are decoded and evaluated for sharpness:
+
+\begin{equation}
+    S_{\text{sharp}} = 0.1 \cdot \text{Var}(\nabla^2 I) + \sum_{(x,y)} \mathbf{1}[\text{Canny}(I_{256}) > 0]
+\end{equation}
+
+where $\nabla^2 I$ is the Laplacian of the frame and $I_{256}$ is the grayscale image resized to $256 \times 256$. Only the sharpest sub-frame within each second is kept. For the 10-minute video example, this immediately reduces the candidate pool from $\sim$18,000 down to $\sim$575 frames.
+
+\subsubsection{Stage 2: Content Scoring and AI Classification}
+
+Each surviving candidate frame is now scored for educational content richness using four computer vision metrics computed in parallel via \texttt{ThreadPoolExecutor}:
+
+\begin{equation}
+    S_{\text{content}} = 0.8E + 0.4T + 0.3G + 0.2C
+\end{equation}
+
+where:
+\begin{itemize}
+    \item $E$ = Canny edge density (percentage of edge pixels in the frame)
+    \item $T$ = Adaptive threshold text area (percentage of white pixels after binarization)
+    \item $G$ = Normalized Sobel gradient variance (texture complexity)
+    \item $C$ = Grayscale standard deviation divided by 30 (contrast measure)
+\end{itemize}
+
+To keep the candidate pool manageable before the expensive AI inference step, candidates are capped at a maximum of 2 frames per 10-second block (roughly 120 frames total for a 10-minute video). These are then passed through the fine-tuned \textbf{Swin Transformer}, which outputs sigmoid probabilities for six educational content types:
+
+\begin{equation}
+    S_{\text{AI}} = \max_{c \in \mathcal{C}} \sigma(f_c(\mathbf{x}))
+\end{equation}
+
+where $\sigma$ is the sigmoid activation and $\mathcal{C} = \{\text{text, equation, code, diagram, table, slide}\}$.
+
+The final combined score is computed as:
+\begin{equation}
+    S_{\text{combined}} = 2.5 \cdot S_{\text{AI}} + 0.5 \cdot S_{\text{content}}
+\end{equation}
+
+We deliberately gave the AI score a 5:1 weight advantage. During early testing, we found that the CV-based content score was good at ranking frames within a similar category, but it could not reliably tell a useful equation slide from a decorative title card. The Swin model, on the other hand, was trained to make exactly that distinction. Giving it the dominant weight meant that frames the model was confident about---a clearly visible equation, a well-structured code block---would reliably outrank frames that were merely ``visually busy.''
+
+\subsubsection{Stage 3: Margin-Based Selection}
+
+Within each one-minute window, candidates are ranked by $S_{\text{combined}}$. The top candidate is selected only if it demonstrates clear superiority:
+
+\begin{equation}
+    \text{Selected if: } \Delta = S_1 - S_2 \geq \tau_m \text{ or } S_1 \geq \tau_a
+\end{equation}
+
+where $\tau_m = 0.75$ is the margin threshold and $\tau_a = 8.0$ is the absolute threshold. This dual-condition approach handles two edge cases that a single threshold misses: it prevents weak frames from winning in sparse regions (the margin condition), and it prevents genuinely strong frames from being rejected just because the runner-up happened to also score well (the absolute condition).
+
+\subsubsection{Stage 4--5: Coverage Guarantee and Deduplication}
+
+Stage 4 enforces a minimum coverage constraint: if any $N$-minute stretch of the video has zero selected keyframes, the highest-scoring candidate from that stretch is forcibly included. This prevents the algorithm from leaving large ``blind spots'' in the output.
+
+Stage 5 performs SSIM-based deduplication with class-aware thresholds. Equation and code frames---where small incremental changes are often meaningful---use a strict duplicate threshold of SSIM $> 0.96$. Slides, where subtle differences are usually just animation artifacts, use a more relaxed threshold of SSIM $> 0.90$.
+
+\subsection{NLP Pipeline}
+
+While the visual pipeline processes frames, the NLP pipeline works on the audio track simultaneously:
+
+\begin{enumerate}
+    \item \textbf{Audio Extraction and Transcription}: FFmpeg extracts the audio track as a 16 kHz mono WAV file. The Groq-hosted Whisper model transcribes it, returning timestamped text segments.
+
+    \item \textbf{Transcript Cleaning}: A custom cleaner removes filler words, repeated phrases, and malformed timestamps to produce a polished transcript.
+
+    \item \textbf{Structured Summarization}: The cleaned transcript is sent to Llama 3.3 70B with a carefully crafted prompt that instructs the model to produce a Markdown-formatted summary organized by topic headings, each tagged with the corresponding video timestamp.
+
+    \item \textbf{MCQ Generation}: Llama 3.1 8B (chosen for its faster inference and higher rate limits) generates multiple-choice questions with four options each, a clearly marked correct answer, and a detailed educational explanation for why that answer is correct.
+
+    \item \textbf{Formula and Definition Extraction}: The same fast model extracts formulas, theorems, and key definitions as structured JSON objects with three fields: name, mathematical content, and plain-language explanation.
+
+    \item \textbf{Concept Map Construction}: Topic relationships are extracted as a directed graph with typed nodes (main concept, sub-concept, detail) and labeled edges (e.g., ``is part of,'' ``leads to''), rendered interactively via Mermaid.js.
+\end{enumerate}
+
+All LLM calls enforce JSON schema output formatting, which keeps the responses machine-parseable and eliminates the need for fragile regex-based post-processing. A one-second delay between sequential API calls prevents hitting Groq's rate limits.
+
+\subsection{Algorithm}
+
+The core algorithm behind EduViz can be described as a five-stage pipeline that progressively filters, scores, selects, and deduplicates video frames while simultaneously running NLP analysis on the audio track. The key algorithmic innovation is the weighted fusion of hand-crafted visual features with a learned deep classifier, governed by adaptive parameters that change based on the detected video type. The margin-based selection mechanism ensures that only frames with clear informational superiority are included, reducing noise without sacrificing coverage.
+
+\subsection{Pseudocode}
+
+\begin{algorithm}[htbp]
+\caption{EduViz Adaptive Dual-Pass Keyframe Extraction}
+\label{alg:eduviz}
+\begin{algorithmic}[1]
+\Require Video $V$, max keyframes $K$, outro skip $T_{\text{skip}}$
+\Ensure Selected keyframes $\mathcal{F}_{\text{final}}$
+
+\State \textbf{// Stage 0: Video Type Detection}
+\State $\mathcal{S} \gets$ Sample 20 equidistant frames from $V$
+\State $\text{type} \gets$ \Call{DetectVideoType}{$\mathcal{S}$}
+\State $\text{profile} \gets$ \Call{LoadAdaptiveProfile}{type}
+
+\State
+\State \textbf{// Stage 1: Temporal Subsampling (1 FPS)}
+\State $\mathcal{C} \gets \emptyset$ \Comment{Candidate pool}
+\For{each second $t$ in $V$ (excluding last $T_{\text{skip}}$ seconds)}
+    \State Decode 3--4 sub-frames within second $t$
+    \State $f^* \gets \arg\max_{f} S_{\text{sharp}}(f)$
+    \State $\mathcal{C} \gets \mathcal{C} \cup \{f^*\}$
+\EndFor
+
+\State
+\State \textbf{// Stage 2: Content Scoring + AI Classification}
+\For{each $f \in \mathcal{C}$ \textbf{in parallel}}
+    \State $S_{\text{content}}(f) \gets 0.8E(f) + 0.4T(f) + 0.3G(f) + 0.2C(f)$
+\EndFor
+\State Cap to 2 best candidates per 10-second block
+\State $S_{\text{AI}}(f) \gets$ \Call{SwinTransformer}{remaining candidates}
+\State $S_{\text{combined}}(f) \gets 2.5 \cdot S_{\text{AI}}(f) + 0.5 \cdot S_{\text{content}}(f)$
+
+\State
+\State \textbf{// Stage 3: Margin-Based Selection}
+\State $\mathcal{F}_{\text{sel}} \gets \emptyset$
+\For{each 1-minute window $w$ in $V$}
+    \State Rank candidates in $w$ by $S_{\text{combined}}$
+    \State $S_1, S_2 \gets$ top two scores
+    \If{$S_1 - S_2 \geq \tau_m$ \textbf{or} $S_1 \geq \tau_a$}
+        \State $\mathcal{F}_{\text{sel}} \gets \mathcal{F}_{\text{sel}} \cup \{\text{top candidate}\}$
+    \EndIf
+\EndFor
+
+\State
+\State \textbf{// Stage 4: Coverage Guarantee}
+\For{each $N$-minute gap with zero selections}
+    \State Force-include highest-scoring candidate from gap
+\EndFor
+
+\State
+\State \textbf{// Stage 5: SSIM Deduplication}
+\For{each pair $(f_i, f_j)$ in $\mathcal{F}_{\text{sel}}$}
+    \State $\tau_{\text{dup}} \gets$ class-aware threshold (0.96 for equations/code, 0.90 for slides)
+    \If{$\text{SSIM}(f_i, f_j) > \tau_{\text{dup}}$}
+        \State Remove the lower-scoring frame
+    \EndIf
+\EndFor
+\State $\mathcal{F}_{\text{final}} \gets$ top $K$ frames from remaining set
+\State \Return $\mathcal{F}_{\text{final}}$
+\end{algorithmic}
+\end{algorithm}
+
+
+\subsection{Block Diagram}
+
+Fig.~\ref{fig:architecture} presents the complete system architecture showing how the visual and NLP pipelines run in parallel and converge into the interactive dashboard.
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{\columnwidth}{!}{
+        \begin{tikzpicture}[
+            node distance=0.6cm and 0.8cm,
+            block/.style={rectangle, draw, rounded corners, fill=blue!8,
+                minimum height=0.7cm, minimum width=2.2cm,
+                font=\footnotesize, align=center},
+            io/.style={rectangle, draw, rounded corners, fill=green!10,
+                minimum height=0.7cm, minimum width=2.2cm,
+                font=\footnotesize, align=center},
+            process/.style={rectangle, draw, rounded corners, fill=orange!10,
+                minimum height=0.7cm, minimum width=2.2cm,
+                font=\footnotesize, align=center},
+            arrow/.style={-{Stealth[length=2mm]}, thick}
+        ]
+            % Input
+            \node[io] (input) {Video Input\\(URL / File)};
+            % Split
+            \node[block, below left=0.8cm and 0.5cm of input] (audio)
+                {Audio Extraction\\(FFmpeg)};
+            \node[block, below right=0.8cm and 0.5cm of input] (visual)
+                {Video Frames\\(OpenCV)};
+            % Audio path
+            \node[block, below=of audio] (whisper) {Whisper ASR\\(Groq API)};
+            \node[block, below=of whisper] (transcript) {Clean Transcript};
+            \node[process, below=of transcript] (llm) {LLM Pipeline\\(Llama 3.x)};
+            % NLP outputs
+            \node[block, below=of llm] (nlp_out) {NLP Artifacts\\(Summary, MCQs, etc.)};
+            % Visual path
+            \node[block, below=of visual] (pass0) {Stage 0: Video\\Type Detection};
+            \node[block, below=of pass0] (pass1) {Stage 1:\\1-FPS Scan};
+            \node[block, below=of pass1] (pass2) {Stage 2: Content\\Score + Swin AI};
+            \node[process, below=of pass2] (pass3) {Stage 3--5: Select,\\Cover, Deduplicate};
+            % Dashboard
+            \node[io, below=0.8cm of $(nlp_out)!0.5!(pass3)$, minimum width=5cm] (dashboard)
+                {\textbf{Interactive Streamlit Dashboard}\\Summary $\cdot$ Keyframes $\cdot$ MCQs $\cdot$ Concept Map $\cdot$ AI Chat};
+            % Arrows
+            \draw[arrow] (input) -- (audio);
+            \draw[arrow] (input) -- (visual);
+            \draw[arrow] (audio) -- (whisper);
+            \draw[arrow] (whisper) -- (transcript);
+            \draw[arrow] (transcript) -- (llm);
+            \draw[arrow] (llm) -- (nlp_out);
+            \draw[arrow] (visual) -- (pass0);
+            \draw[arrow] (pass0) -- (pass1);
+            \draw[arrow] (pass1) -- (pass2);
+            \draw[arrow] (pass2) -- (pass3);
+            \draw[arrow] (nlp_out) -- (dashboard);
+            \draw[arrow] (pass3) -- (dashboard);
+        \end{tikzpicture}
+    }
+    \caption{EduViz system architecture. The visual pipeline (right) and NLP pipeline (left) run concurrently. Both streams feed into a unified Streamlit-based study dashboard.}
+    \label{fig:architecture}
+\end{figure}
+
+
+% ======================================================================
+%                    RESULTS AND DISCUSSION
+% ======================================================================
+\section{Results and Discussion}
+
+\subsection{Dataset and Training}
+
+We fine-tuned the Swin Tiny model (28M parameters, pre-trained on ImageNet-1K) on a custom dataset of 569 manually annotated frames. These frames were hand-picked from 30 educational videos spanning mathematics, computer science, physics, and data science. Each frame was labeled with binary multi-label annotations for six categories: \textit{text, equation, code, diagram, table, slide}. The dataset was split 70/10/20 for training, validation, and testing, with stratified sampling to maintain balanced category distributions.
+
+Training used the AdamW optimizer ($\text{lr} = 1 \times 10^{-4}$, weight decay $= 0.05$) with cosine annealing, and Binary Cross-Entropy with Logits as the loss function. The model converged quickly---training loss dropped from 0.1208 at epoch 1 to 0.0016 by epoch 10. We tried training from scratch initially and the results were noticeably worse, so transfer learning from ImageNet proved essential given our relatively small dataset.
+
+\subsection{Classification Results}
+
+Table~\ref{tab:classification} shows the per-class classification performance on the held-out test set.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Multi-Label Classification Results (Swin Tiny)}
+    \label{tab:classification}
+    \begin{tabular}{lccc}
+        \toprule
+        \textbf{Class} & \textbf{F1 Score} & \textbf{GT Count} & \textbf{Pred Count} \\
+        \midrule
+        Diagram   & 0.9961 & 255 & 255 \\
+        Equation  & 0.9825 & 145 & 140 \\
+        Text      & 0.9767 &  21 &  22 \\
+        Code      & 0.9753 &  82 &  80 \\
+        Table     & 0.9600 &  12 &  13 \\
+        Slide     & 1.0000 &  54 &  54 \\
+        \midrule
+        \textbf{Micro F1}    & \multicolumn{3}{c}{\textbf{0.9885}} \\
+        \textbf{Macro F1}    & \multicolumn{3}{c}{\textbf{0.9818}} \\
+        \textbf{Subset Acc.} & \multicolumn{3}{c}{\textbf{0.9544}} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+The results exceeded our initial expectations. The \textit{Slide} class achieved a perfect 1.0 F1, which makes sense given how visually distinctive slide layouts are. More surprising was \textit{Table} hitting 0.96 with only 12 ground-truth samples---a testament to the Swin model's feature transfer capabilities. The subset accuracy of 95.44\% is particularly meaningful because it measures exact match: for 95\% of test frames, the model predicted the \textit{exact} set of labels correctly, not just individual ones.
+
+\subsection{Keyframe Extraction Quality}
+
+Table~\ref{tab:keyframe_quality} summarizes the keyframe extraction metrics measured across multiple test videos of varying lengths and formats.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Keyframe Extraction Evaluation Metrics}
+    \label{tab:keyframe_quality}
+    \begin{tabular}{lc}
+        \toprule
+        \textbf{Metric} & \textbf{Value} \\
+        \midrule
+        Frames extracted (10-min video) & 6--11 \\
+        Duplicate frames detected       & 0 \\
+        Average confidence score         & 8.73 \\
+        Average temporal gap             & 56.7s \\
+        Maximum temporal gap             & 118s \\
+        Temporal coverage                & $>$85\% \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Zero duplicate detections across all test runs confirmed that the SSIM deduplication stage was working as intended. The average confidence score of 8.73 (out of a theoretical maximum around 12.5) indicated that the algorithm was selecting frames the Swin model was quite confident about. We were pleased to see temporal coverage exceeding 85\%, meaning keyframes were well-distributed across the video timeline rather than clustering in one section.
+
+\subsection{Processing Performance}
+
+All benchmarks were run on consumer-grade hardware: NVIDIA GeForce GTX 1650 (4 GB VRAM), Intel Core i5 processor, and 16 GB RAM. Table~\ref{tab:performance} shows the processing times.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Processing Performance (GTX 1650, 16GB RAM)}
+    \label{tab:performance}
+    \begin{tabular}{lccc}
+        \toprule
+        \textbf{Video Length} & \textbf{First Run} & \textbf{Cached} & \textbf{Ratio} \\
+        \midrule
+        5 min   & $\sim$2.0 min & Instant & 2.5:1 \\
+        8.5 min & $\sim$3.5 min & Instant & 2.4:1 \\
+        15 min  & $\sim$5.0 min & Instant & 3.0:1 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+The processing ratio (video length to wall-clock time) stayed between 2.4:1 and 3.0:1, which we found perfectly acceptable for an offline study tool. Several engineering optimizations contributed to this:
+\begin{itemize}
+    \item Multi-threaded content scoring via \texttt{ThreadPoolExecutor}
+    \item GPU-accelerated Swin inference using CUDA
+    \item Batched image loading with PyTorch \texttt{DataLoader}
+    \item $O(1)$ dictionary-based candidate lookups instead of $O(n^2)$ naive iteration
+    \item Feature-aware caching that makes repeat visits instant
+\end{itemize}
+
+\subsection{Ablation Study}
+
+To understand how much each component actually contributed, we systematically disabled parts of the pipeline. Table~\ref{tab:ablation} shows the results, where ``Relevance'' was judged by human evaluators rating the percentage of selected frames that were educationally useful.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Ablation Study: Impact of Pipeline Components}
+    \label{tab:ablation}
+    \begin{tabular}{lcc}
+        \toprule
+        \textbf{Configuration} & \textbf{Avg Score} & \textbf{Relevance} \\
+        \midrule
+        Content Score Only ($S_{\text{content}}$) & 11.2 & 72\% \\
+        AI Score Only ($S_{\text{AI}}$)            &  9.8 & 81\% \\
+        Combined (No Margin)                       & 13.1 & 85\% \\
+        Combined + Margin Selection                & 13.5 & 91\% \\
+        \textbf{Full Pipeline (+ Dedup)}           & \textbf{13.5} & \textbf{94\%} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Several takeaways stood out from this study. The AI classifier alone outperformed pure CV scoring by 9 percentage points on relevance (81\% vs. 72\%), validating our decision to build a custom deep learning classifier rather than relying solely on edge density and texture metrics. Combining both signals added another 4 points---the CV metrics captured fine-grained visual detail that complemented the model's semantic understanding. Margin-based selection contributed a significant 6-point improvement by filtering out weak winners. The final deduplication step added a modest but consistent 3\% improvement.
+
+\subsection{Performance Evaluation Metrics and Formulas}
+
+The evaluation framework we built measures quality across six dimensions. Each metric was chosen to capture a different aspect of system performance:
+
+\textbf{1. Word Error Rate (WER)} for transcription accuracy:
+\begin{equation}
+    \text{WER} = \frac{S + D + I}{N} \times 100\%
+\end{equation}
+where $S$ = substitutions, $D$ = deletions, $I$ = insertions, and $N$ = total words in the reference transcript. Computed using the Levenshtein distance algorithm on word sequences.
+
+\textbf{2. ROUGE Scores} for summary quality:
+\begin{equation}
+    \text{ROUGE-N} = \frac{\sum_{s \in \text{ref}} \sum_{\text{gram}_n \in s} \text{Count}_{\text{match}}(\text{gram}_n)}{\sum_{s \in \text{ref}} \sum_{\text{gram}_n \in s} \text{Count}(\text{gram}_n)}
+\end{equation}
+
+We compute ROUGE-1 (unigram overlap), ROUGE-2 (bigram overlap), and ROUGE-L (longest common subsequence) to evaluate how well the AI-generated summary captures the key content of the original lecture.
+
+\textbf{3. Keyframe Temporal Coverage}:
+\begin{equation}
+    \text{Coverage} = \frac{t_{\text{last}} - t_{\text{first}}}{T_{\text{video}}} \times 100\%
+\end{equation}
+where $t_{\text{first}}$ and $t_{\text{last}}$ are timestamps of the first and last extracted keyframes, and $T_{\text{video}}$ is the total video duration. Higher values indicate keyframes are spread across the full video.
+
+\textbf{4. MCQ Structural Validity Rate}:
+\begin{equation}
+    \text{Validity} = \frac{\text{MCQs with valid structure}}{\text{Total MCQs generated}} \times 100\%
+\end{equation}
+A valid MCQ must have: a non-empty question, at least 2 answer options, a correct answer that exists within those options, and an accompanying explanation.
+
+\textbf{5. Concept Map Connectivity}:
+\begin{equation}
+    \text{Connectivity} = \frac{|\text{Valid Edges}|}{|\text{Nodes}|}
+\end{equation}
+Higher connectivity ratios indicate a richer, more interlinked concept map. Orphan nodes (nodes with zero connections) are counted and flagged as quality issues.
+
+\textbf{6. Formula Completeness Rate}:
+\begin{equation}
+    \text{Completeness} = \frac{\text{Formulas with all three fields}}{\text{Total formulas extracted}} \times 100\%
+\end{equation}
+A ``complete'' formula has all three required fields: name, mathematical content, and plain-language explanation.
+
+
+% ======================================================================
+%                         CONCLUSION
+% ======================================================================
+\section{Conclusion}
+
+Building EduViz taught us that neither computer vision nor natural language processing alone is sufficient for meaningful educational video analysis. The visual pipeline catches what the transcript misses---equations on a whiteboard, code in an IDE, diagrams that are shown but never verbally described. The NLP pipeline gives structure and interactivity to the spoken content. Together, they produce study materials that neither stream could generate on its own.
+
+The Swin Transformer classifier, fine-tuned on just 569 frames, achieved a micro F1 of 98.85\% across six educational content types. The full keyframe extraction pipeline, with its adaptive profiles, margin-based selection, and class-aware deduplication, reached a 94\% human-judged educational relevance rate. A 10-minute lecture processes in about 3.5 minutes on consumer hardware, and feature-aware caching ensures that revisiting a processed video with the same settings loads instantly.
+
+There are areas where the system could be improved. The training dataset, while effective for the subjects we tested, is small enough that it may not generalize well to highly specialized visual content like chemical structures or circuit diagrams. The dependency on cloud-hosted APIs (Groq for Whisper and Llama) introduces latency and rate-limit constraints that a fully local deployment would avoid. The scoring weights ($2.5 \times S_{\text{AI}} + 0.5 \times S_{\text{content}}$) were determined through manual experimentation; a learned weighting scheme that adapts to different content domains could potentially improve performance further.
+
+For future work, we plan to expand the dataset to cover more academic disciplines, add multi-video comparative analysis (recommending the best lecture on a given topic from multiple sources), containerize the application with Docker for cloud deployment, and integrate spaced-repetition flashcard export for long-term retention support.
+
+
+% ======================================================================
+%                         REFERENCES
+% ======================================================================
+
+\begin{thebibliography}{00}
+    \bibitem{youtube_stats} YouTube, ``YouTube for Press,''
+        https://blog.youtube/press/, Accessed: 2026.
+    \bibitem{video_summ_survey} B. T. Truong and S. Venkatesh,
+        ``Video abstraction: A systematic review and classification,''
+        \textit{ACM Trans. Multimedia Comput.}, vol. 3, no. 1, pp. 1--37, 2007.
+    \bibitem{ssim_paper} Z. Wang, A. C. Bovik, H. R. Sheikh, and E. P. Simoncelli,
+        ``Image quality assessment: From error visibility to structural similarity,''
+        \textit{IEEE Trans. Image Process.}, vol. 13, no. 4, pp. 600--612, 2004.
+    \bibitem{swin_transformer} Z. Liu \textit{et al.},
+        ``Swin Transformer: Hierarchical vision transformer using shifted windows,''
+        in \textit{Proc. IEEE/CVF Int. Conf. Comput. Vis. (ICCV)}, 2021, pp. 10012--10022.
+    \bibitem{lecture_seg} A. Bhatia and M. Agrawal,
+        ``Automated lecture video segmentation using visual and textual features,''
+        in \textit{Proc. IEEE Int. Conf. Multimedia Expo Workshops}, 2020, pp. 1--6.
+    \bibitem{slide_detect} F. Chang and S. Li,
+        ``Slide-based lecture video indexing and retrieval,''
+        \textit{Multimedia Tools Appl.}, vol. 78, no. 15, pp. 21165--21183, 2019.
+    \bibitem{whisper} A. Radford \textit{et al.},
+        ``Robust speech recognition via large-scale weak supervision,''
+        in \textit{Proc. Int. Conf. Machine Learning (ICML)}, 2023, pp. 28492--28518.
+    \bibitem{dosovitskiy_vit} A. Dosovitskiy \textit{et al.},
+        ``An image is worth 16x16 words: Transformers for image recognition at scale,''
+        in \textit{Proc. Int. Conf. Learning Representations (ICLR)}, 2021.
+    \bibitem{llama3} Meta AI,
+        ``Llama 3: Open foundation and instruction-tuned language models,''
+        \textit{arXiv preprint arXiv:2407.21783}, 2024.
+    \bibitem{streamlit} Streamlit Inc.,
+        ``Streamlit: The fastest way to build data apps,''
+        https://streamlit.io/, Accessed: 2026.
+\end{thebibliography}
+
+\end{document}

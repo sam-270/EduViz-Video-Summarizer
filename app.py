@@ -370,35 +370,84 @@ with st.sidebar:
                         use_container_width=True,
                     )
             
-            # PDF download
+            # ── PDF Export ──
             pdf_path = output_path.replace(".txt", ".pdf") if output_path else ""
+            
+            # Always show the Generate / Re-generate button
+            gen_label = "🔄 Re-generate PDF" if (pdf_path and os.path.exists(pdf_path)) else "📕 Generate PDF"
+            if st.button(gen_label, use_container_width=True, type="primary"):
+                from app.services import exporter
+                if not pdf_path:
+                    pdf_path = os.path.join("summaries", "lecture_notes.pdf")
+                exporter.export_pdf(
+                    output_path=pdf_path,
+                    title=data.get("video_title", "Lecture Notes"),
+                    summary=data.get("summary", ""),
+                    moments=data.get("moments", []),
+                    formulas=data.get("formulas", []),
+                    cmap_data=data.get("cmap_data", {}),
+                    mcqs=data.get("mcqs", []),
+                    keyframes_dir=data.get("keyframes_dir"),
+                    keyframe_metadata=data.get("keyframe_metadata", []),
+                    pdf_mode=st.session_state.get("pdf_mode", "concise")
+                )
+                st.success(f"✅ PDF generated in **{st.session_state.get('pdf_mode', 'concise')}** mode!")
+                st.rerun()
+            
+            # Show download button if PDF exists on disk
             if pdf_path and os.path.exists(pdf_path):
                 with open(pdf_path, "rb") as f:
                     st.download_button(
-                        "📕 Download PDF",
+                        "📥 Download PDF",
                         f.read(),
                         file_name=os.path.basename(pdf_path),
                         mime="application/pdf",
                         use_container_width=True,
                     )
-                # Generate PDF on demand
-                if st.button("📕 Generate PDF", use_container_width=True):
-                    from app.services import exporter
-                    pdf_out = output_path.replace(".txt", ".pdf")
-                    exporter.export_pdf(
-                        output_path=pdf_out,
-                        title=data.get("video_title", "Lecture Notes"),
-                        summary=data.get("summary", ""),
-                        moments=data.get("moments", []),
-                        formulas=data.get("formulas", []),
-                        cmap_data=data.get("cmap_data", {}),
-                        mcqs=data.get("mcqs", []),
-                        keyframes_dir=data.get("keyframes_dir"),
-                        keyframe_metadata=data.get("keyframe_metadata", []),
-                        pdf_mode=st.session_state.get("pdf_mode", "concise")
+            
+            # ── DOCX Export ──
+            docx_path = output_path.replace(".txt", ".docx") if output_path else ""
+            if st.button("📄 Generate DOCX", use_container_width=True):
+                from app.services import exporter
+                if not docx_path:
+                    docx_path = os.path.join("summaries", "lecture_notes.docx")
+                # Build a simple combined text for the DOCX exporter
+                combined_text = data.get("summary", "")
+                if data.get("formulas"):
+                    combined_text += "\n\n## Key Formulas & Definitions\n"
+                    for item in data["formulas"]:
+                        combined_text += f"\n### [{item.get('type','').upper()}] {item.get('name','')}\n"
+                        combined_text += f"{item.get('content','')}\n"
+                        if item.get('explanation'):
+                            combined_text += f"> {item['explanation']}\n"
+                if data.get("mcqs"):
+                    combined_text += "\n\n## Multiple Choice Questions\n"
+                    for i, mcq in enumerate(data["mcqs"], 1):
+                        combined_text += f"\nQ{i}. {mcq.get('question','')}\n"
+                        opts = mcq.get("options", {})
+                        if isinstance(opts, dict):
+                            for k, v in opts.items():
+                                combined_text += f"  {k}) {v}\n"
+                        combined_text += f"✅ Answer: {mcq.get('answer','')}\n"
+                        if mcq.get('explanation'):
+                            combined_text += f"  Explanation: {mcq['explanation']}\n"
+                exporter.export_docx(
+                    content=combined_text,
+                    output_path=docx_path,
+                    title=data.get("video_title", "Lecture Notes")
+                )
+                st.success("✅ DOCX generated!")
+                st.rerun()
+            
+            if docx_path and os.path.exists(docx_path):
+                with open(docx_path, "rb") as f:
+                    st.download_button(
+                        "📥 Download DOCX",
+                        f.read(),
+                        file_name=os.path.basename(docx_path),
+                        mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                        use_container_width=True,
                     )
-                    st.success(f"PDF generated in {st.session_state.get('pdf_mode', 'concise')} mode!")
-                    st.rerun()
         else:
             st.caption("Process a video first to enable downloads.")
 
