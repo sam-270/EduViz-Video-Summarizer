@@ -1,0 +1,74 @@
+## Introduction to Insertion Sort
+Insertion sort is a simple sorting algorithm that works by dividing the input into a sorted and an unsorted region. Each subsequent element from the unsorted region is inserted into the sorted region in its correct position.
+
+## How Insertion Sort Works
+The algorithm starts with the first element, considering it as a sorted array of size one. Then, it iterates over the remaining elements, inserting each one into its proper position within the sorted portion of the array. This process continues until all elements are sorted.
+
+### Key Concepts
+- **Sorted and Unsorted Regions**: The array is divided into two parts: the sorted part at the left and the unsorted part at the right.
+- **Insertion**: Each element from the unsorted part is inserted into the sorted part in its correct position.
+- **Comparison**: Elements are compared to find the correct position for insertion.
+
+## Complexity Analysis
+- **Worst-Case Complexity**: O(n^2), which occurs when the array is reverse-sorted.
+- **Best-Case Complexity**: O(n), which occurs when the array is already sorted.
+
+## Advantages of Insertion Sort
+- **Adaptive**: It performs well when the input is already partially sorted.
+- **Stable**: The order of equal elements is preserved.
+- **Simple to Implement**: The algorithm is straightforward and easy to understand.
+
+## Use Cases
+Insertion sort is useful for small datasets or when the data is mostly sorted. It's also used in hybrid sorting algorithms, where it's combined with other sorting algorithms like merge sort or quick sort for better performance on smaller subarrays.
+
+
+📌 KEY MOMENTS
+========================================
+  ▶ Introduction to Insertion Sort (00:00)
+  ▶ Division into Sorted and Unsorted Regions (02:00)
+  ▶ Insertion Process (05:00)
+  ▶ Comparison for Correct Position (07:00)
+  ▶ Worst-Case Complexity Analysis (16:40)
+  ▶ Best-Case Complexity Analysis (21:40)
+  ▶ Advantages of Insertion Sort (25:00)
+  ▶ Use Cases for Insertion Sort (28:20)
+========================================
+
+
+🖼️ KEY VISUAL FRAMES
+========================================
+
+  Extracted 30 keyframes (type: slides)
+
+  🎯 [00:52] 01_frame_01270.jpg (confidence: 9.29)
+  🎯 [02:57] 02_frame_04245.jpg (confidence: 9.60)
+  🎯 [03:29] 03_frame_05020.jpg (confidence: 9.41)
+  🎯 [04:30] 04_frame_06485.jpg (confidence: 10.33)
+  🎯 [05:08] 05_frame_07400.jpg (confidence: 10.93)
+  🎯 [06:53] 06_frame_09925.jpg (confidence: 9.32)
+  🎯 [07:55] 07_frame_11405.jpg (confidence: 10.94)
+  🎯 [08:13] 08_frame_11840.jpg (confidence: 10.93)
+  🎯 [09:56] 09_frame_14305.jpg (confidence: 9.30)
+  🎯 [10:51] 10_frame_15625.jpg (confidence: 9.98)
+  🎯 [11:11] 11_frame_16090.jpg (confidence: 10.16)
+  🎯 [12:06] 12_frame_17410.jpg (confidence: 10.23)
+  🎯 [13:10] 13_frame_18960.jpg (confidence: 10.66)
+  🎯 [14:27] 14_frame_20790.jpg (confidence: 10.41)
+  🎯 [15:47] 15_frame_22720.jpg (confidence: 9.75)
+  🎯 [16:25] 16_frame_23625.jpg (confidence: 10.26)
+  🎯 [17:01] 17_frame_24500.jpg (confidence: 9.03)
+  🎯 [18:41] 18_frame_26880.jpg (confidence: 9.69)
+  🎯 [19:51] 19_frame_28560.jpg (confidence: 9.93)
+  🎯 [20:16] 20_frame_29175.jpg (confidence: 10.40)
+  🎯 [21:57] 21_frame_31590.jpg (confidence: 9.98)
+  🎯 [22:42] 22_frame_32670.jpg (confidence: 10.24)
+  🎯 [23:33] 23_frame_33900.jpg (confidence: 10.42)
+  🎯 [24:44] 24_frame_35595.jpg (confidence: 13.23)
+  🎯 [25:16] 25_frame_36355.jpg (confidence: 12.53)
+  🎯 [26:06] 26_frame_37555.jpg (confidence: 12.56)
+  🎯 [27:48] 27_frame_40015.jpg (confidence: 12.42)
+  🎯 [28:27] 28_frame_40950.jpg (confidence: 12.34)
+  🎯 [29:56] 29_frame_43065.jpg (confidence: 12.10)
+  🎯 [30:09] 30_frame_43385.jpg (confidence: 12.91)
+
+========================================

@@ -1,0 +1,404 @@
+{
+  "transcript": "What is SQL? SQL is a database programming language for retrieving and managing data in relational databases. SQL is an acronym for Structured Query Language. The Relational Database Management System standard language is SQL. SQL is the standard database language used by all relational database management systems, such as MySQL, MS Access, Oracle, Sybase, Informis, Postgres and SQL Server. They also use a variety of dialects like TSQL is used by MS SQL Server, PLSQL is used by Oracle, JETSQL is used by MS Access. This query language was adopted by us as ANSI standard in 1986 and ISO standard in 1987. It is the most important query language to learn if you want to work in the field of data science. SQL is used by big companies like Facebook, Instagram and LinkedIn to store data in the backend., now let's see what is the significance of SQL? A computer programming language is a set of explicit instructions for accomplishing specific operations on computers or equipment. We can use precise algorithms to control the behavior and output of a computer using a programming language. SQL is one such programming language used by the computer. This helps computer and machines to process vast amounts of complicated data more efficiently and effectively That is why SQL is beneficial to business particularly in the development of system database management services. So let's see what are the different applications of SQL. As previously said, SQL is one of the most extensively used database query languages. Some of the applications are, the users can gain access to data stored in relational database management systems using SQL. Users can use SQL to describe the data. SQL also allows users to define and manipulate the data in a database. It allows SQL modules, libraries, and pre-compilers to be embedded within other languages. The users can have the ability to build and delete cross database and tables. It also allows users to build database views, stored procedures, and functions. Permissions for tables, methods, and views can be set by the users with SQL. So let's see what are the salary expectancy of SQL enthusiasts? From startups to established companies, the job market looks good for SQL enthusiasts and it is expected to grow exponentially in the coming years. SQL programmers or developers have good opportunities in all the geographies. Also, after obtaining a certification in SQL, the average salary hike expected is around 40-50%. So that's all about SQL. Happy Learning!",
+  "summary": "## Introduction to SQL\nSQL is a database programming language used for retrieving and managing data in relational databases. It is an acronym for Structured Query Language and is the standard language used by all relational database management systems, including MySQL, MS Access, Oracle, and SQL Server. SQL is used by big companies like Facebook, Instagram, and LinkedIn to store data in the backend.\n\n### Significance of SQL\nThe significance of SQL lies in its ability to process vast amounts of complicated data efficiently and effectively. It is a programming language that provides explicit instructions for accomplishing specific operations on computers or equipment. SQL is beneficial to businesses, particularly in the development of system database management services.\n\n### Applications of SQL\nSQL has various applications, including accessing data stored in relational database management systems, describing data, defining and manipulating data in a database, and embedding SQL modules, libraries, and pre-compilers within other languages. Users can also build and delete cross-database and tables, create database views, stored procedures, and functions, and set permissions for tables, methods, and views.\n\n### Career Opportunities\nThe job market for SQL enthusiasts looks good, with opportunities available in all geographies. Obtaining a certification in SQL can lead to an average salary hike of around 40-50%. SQL is the most important query language to learn for those who want to work in the field of data science.",
+  "moments": [
+    {
+      "title": "Introduction to SQL",
+      "timestamp": 0.0,
+      "time": "00:00"
+    },
+    {
+      "title": "SQL Definition",
+      "timestamp": 3.0,
+      "time": "00:03"
+    },
+    {
+      "title": "Relational Database",
+      "timestamp": 10.0,
+      "time": "00:10"
+    },
+    {
+      "title": "SQL Standard",
+      "timestamp": 14.0,
+      "time": "00:14"
+    },
+    {
+      "title": "Importance of SQL",
+      "timestamp": 54.0,
+      "time": "00:54"
+    },
+    {
+      "title": "SQL Applications",
+      "timestamp": 148.0,
+      "time": "02:28"
+    },
+    {
+      "title": "Career Opportunities",
+      "timestamp": 157.0,
+      "time": "02:37"
+    },
+    {
+      "title": "Salary Expectancy",
+      "timestamp": 179.0,
+      "time": "02:59"
+    }
+  ],
+  "formulas": [
+    {
+      "type": "definition",
+      "name": "SQL",
+      "content": "Structured Query Language",
+      "explanation": "A database programming language for retrieving and managing data in relational databases"
+    },
+    {
+      "type": "definition",
+      "name": "Relational Database Management System",
+      "content": "A system that uses SQL as its standard language",
+      "explanation": "Examples include MySQL, MS Access, Oracle, Sybase, Informis, Postgres, and SQL Server"
+    },
+    {
+      "type": "definition",
+      "name": "Dialect",
+      "content": "A variation of SQL used by specific database management systems",
+      "explanation": "Examples include TSQL, PLSQL, and JETSQL"
+    },
+    {
+      "type": "definition",
+      "name": "Programming Language",
+      "content": "A set of explicit instructions for accomplishing specific operations on computers or equipment",
+      "explanation": "Used to control the behavior and output of a computer"
+    },
+    {
+      "type": "definition",
+      "name": "Algorithm",
+      "content": "A precise set of instructions for solving a problem or completing a task",
+      "explanation": "Used to control the behavior and output of a computer"
+    },
+    {
+      "type": "rule",
+      "name": "Referential Integrity",
+      "content": "A foreign key must reference an existing primary key in the related table",
+      "explanation": "Ensures consistency between related tables"
+    },
+    {
+      "type": "rule",
+      "name": "Primary Key",
+      "content": "A column or set of columns that uniquely identifies each row in a table",
+      "explanation": "Cannot contain NULL values and must be unique across all rows"
+    },
+    {
+      "type": "rule",
+      "name": "Foreign Key",
+      "content": "A column or set of columns that references the primary key of another table",
+      "explanation": "Used to establish relationships between tables"
+    },
+    {
+      "type": "definition",
+      "name": "Database View",
+      "content": "A virtual table based on the result of a query",
+      "explanation": "Used to simplify complex queries and improve data security"
+    },
+    {
+      "type": "definition",
+      "name": "Stored Procedure",
+      "content": "A set of SQL statements that can be executed as a single unit",
+      "explanation": "Used to encapsulate complex logic and improve performance"
+    },
+    {
+      "type": "definition",
+      "name": "Function",
+      "content": "A reusable block of code that performs a specific task",
+      "explanation": "Used to simplify complex logic and improve code reusability"
+    },
+    {
+      "type": "definition",
+      "name": "Permission",
+      "content": "A set of access controls that determine what actions can be performed on a database",
+      "explanation": "Used to ensure data security and integrity"
+    },
+    {
+      "type": "definition",
+      "name": "SQL Certification",
+      "content": "A formal recognition of an individual's expertise in SQL",
+      "explanation": "Used to demonstrate proficiency and increase job prospects"
+    },
+    {
+      "type": "rule",
+      "name": "Salary Expectancy",
+      "content": "40-50% average salary hike after obtaining a SQL certification",
+      "explanation": "Based on industry trends and job market analysis"
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "What is the purpose of entity integrity constraint?",
+      "options": {
+        "A": "Ensures data types match",
+        "B": "Prevents null primary keys",
+        "C": "Links foreign keys to primary keys",
+        "D": "Ensures unique column values"
+      },
+      "answer": "B",
+      "explanation": "Entity integrity constraint ensures that primary key values cannot be NULL."
+    },
+    {
+      "question": "What is the standard database language used by all relational database management systems?",
+      "options": {
+        "A": "TSQL",
+        "B": "PLSQL",
+        "C": "SQL",
+        "D": "JETSQL"
+      },
+      "answer": "C",
+      "explanation": "SQL is the standard database language used by all relational database management systems."
+    },
+    {
+      "question": "What is the expected average salary hike for SQL enthusiasts after obtaining a certification?",
+      "options": {
+        "A": "20-30%",
+        "B": "30-40%",
+        "C": "40-50%",
+        "D": "50-60%"
+      },
+      "answer": "C",
+      "explanation": "After obtaining a certification in SQL, the average salary hike expected is around 40-50%."
+    },
+    {
+      "question": "Which of the following is a dialect of SQL used by MS SQL Server?",
+      "options": {
+        "A": "PLSQL",
+        "B": "TSQL",
+        "C": "JETSQL",
+        "D": "MySQL"
+      },
+      "answer": "B",
+      "explanation": "TSQL is a dialect of SQL used by MS SQL Server."
+    },
+    {
+      "question": "What is the significance of SQL in the field of data science?",
+      "options": {
+        "A": "It is not important in data science",
+        "B": "It is used for data visualization",
+        "C": "It is the most important query language to learn",
+        "D": "It is used for data mining"
+      },
+      "answer": "C",
+      "explanation": "SQL is the most important query language to learn if you want to work in the field of data science."
+    },
+    {
+      "question": "Which of the following companies use SQL to store data in the backend?",
+      "options": {
+        "A": "Amazon and Google",
+        "B": "Facebook, Instagram and LinkedIn",
+        "C": "Microsoft and Apple",
+        "D": "IBM and Oracle"
+      },
+      "answer": "B",
+      "explanation": "Facebook, Instagram, and LinkedIn use SQL to store data in the backend."
+    },
+    {
+      "question": "What is the purpose of SQL in a relational database management system?",
+      "options": {
+        "A": "To create and delete tables",
+        "B": "To define and manipulate data",
+        "C": "To link foreign keys to primary keys",
+        "D": "To ensure data types match"
+      },
+      "answer": "B",
+      "explanation": "SQL allows users to define and manipulate the data in a database."
+    },
+    {
+      "question": "Which of the following is a benefit of using SQL in business?",
+      "options": {
+        "A": "It reduces data processing time",
+        "B": "It increases data storage capacity",
+        "C": "It helps process vast amounts of complicated data more efficiently and effectively",
+        "D": "It reduces data security risks"
+      },
+      "answer": "C",
+      "explanation": "SQL helps computer and machines to process vast amounts of complicated data more efficiently and effectively."
+    },
+    {
+      "question": "What is the standard for SQL adopted by the US?",
+      "options": {
+        "A": "ANSI standard in 1985",
+        "B": "ANSI standard in 1986",
+        "C": "ISO standard in 1986",
+        "D": "ISO standard in 1987"
+      },
+      "answer": "B",
+      "explanation": "The Relational Database Management System standard language is SQL, adopted by us as ANSI standard in 1986."
+    },
+    {
+      "question": "What is the expected job market growth for SQL enthusiasts?",
+      "options": {
+        "A": "Slow growth",
+        "B": "Moderate growth",
+        "C": "Exponential growth",
+        "D": "No growth"
+      },
+      "answer": "C",
+      "explanation": "The job market looks good for SQL enthusiasts and it is expected to grow exponentially in the coming years."
+    }
+  ],
+  "cmap_data": {
+    "title": "SQL Lecture Concept Map",
+    "nodes": [
+      {
+        "id": "n1",
+        "label": "SQL Definition",
+        "type": "main"
+      },
+      {
+        "id": "n2",
+        "label": "Database Programming",
+        "type": "sub"
+      },
+      {
+        "id": "n3",
+        "label": "Relational Databases",
+        "type": "sub"
+      },
+      {
+        "id": "n4",
+        "label": "SQL Applications",
+        "type": "main"
+      },
+      {
+        "id": "n5",
+        "label": "Data Access",
+        "type": "sub"
+      },
+      {
+        "id": "n6",
+        "label": "Data Manipulation",
+        "type": "sub"
+      },
+      {
+        "id": "n7",
+        "label": "Embedded Language",
+        "type": "sub"
+      },
+      {
+        "id": "n8",
+        "label": "SQL Benefits",
+        "type": "main"
+      },
+      {
+        "id": "n9",
+        "label": "Efficient Data Processing",
+        "type": "sub"
+      },
+      {
+        "id": "n10",
+        "label": "Career Opportunities",
+        "type": "main"
+      },
+      {
+        "id": "n11",
+        "label": "Job Market Growth",
+        "type": "sub"
+      },
+      {
+        "id": "n12",
+        "label": "Salary Expectancy",
+        "type": "sub"
+      }
+    ],
+    "edges": [
+      {
+        "from": "n1",
+        "to": "n2",
+        "label": "is type of"
+      },
+      {
+        "from": "n1",
+        "to": "n3",
+        "label": "relates to"
+      },
+      {
+        "from": "n2",
+        "to": "n4",
+        "label": "leads to"
+      },
+      {
+        "from": "n4",
+        "to": "n5",
+        "label": "includes"
+      },
+      {
+        "from": "n4",
+        "to": "n6",
+        "label": "includes"
+      },
+      {
+        "from": "n4",
+        "to": "n7",
+        "label": "includes"
+      },
+      {
+        "from": "n5",
+        "to": "n8",
+        "label": "depends on"
+      },
+      {
+        "from": "n6",
+        "to": "n8",
+        "label": "depends on"
+      },
+      {
+        "from": "n7",
+        "to": "n8",
+        "label": "depends on"
+      },
+      {
+        "from": "n8",
+        "to": "n9",
+        "label": "leads to"
+      },
+      {
+        "from": "n9",
+        "to": "n10",
+        "label": "is part of"
+      },
+      {
+        "from": "n10",
+        "to": "n11",
+        "label": "includes"
+      },
+      {
+        "from": "n11",
+        "to": "n12",
+        "label": "includes"
+      }
+    ],
+    "mermaid": "graph TD\n    n1[\"SQL Definition\"]\n    n2[\"Database Programming\"]\n    n3[\"Relational Databases\"]\n    n4[\"SQL Applications\"]\n    n5[\"Data Access\"]\n    n6[\"Data Manipulation\"]\n    n7[\"Embedded Language\"]\n    n8[\"SQL Benefits\"]\n    n9[\"Efficient Data Processing\"]\n    n10[\"Career Opportunities\"]\n    n11[\"Job Market Growth\"]\n    n12[\"Salary Expectancy\"]\n    n1 -->|is type of| n2\n    n1 -->|relates to| n3\n    n2 -->|leads to| n4\n    n4 -->|includes| n5\n    n4 -->|includes| n6\n    n4 -->|includes| n7\n    n5 -->|depends on| n8\n    n6 -->|depends on| n8\n    n7 -->|depends on| n8\n    n8 -->|leads to| n9\n    n9 -->|is part of| n10\n    n10 -->|includes| n11\n    n11 -->|includes| n12"
+  },
+  "keyframe_metadata": [
+    {
+      "timestamp": "00:34",
+      "frame_index": 852,
+      "confidence_score": 8.56675057294154,
+      "file_name": "01_frame_00852.jpg",
+      "file_path": "summaries\\keyframes\\01_frame_00852.jpg",
+      "video_type": "slides"
+    },
+    {
+      "timestamp": "01:28",
+      "frame_index": 2202,
+      "confidence_score": 8.86057905537512,
+      "file_name": "02_frame_02202.jpg",
+      "file_path": "summaries\\keyframes\\02_frame_02202.jpg",
+      "video_type": "slides"
+    },
+    {
+      "timestamp": "02:53",
+      "frame_index": 4326,
+      "confidence_score": 9.399146338758944,
+      "file_name": "03_frame_04326.jpg",
+      "file_path": "summaries\\keyframes\\03_frame_04326.jpg",
+      "video_type": "slides"
+    }
+  ],
+  "video_title": "What is SQL SQL Explained SQL in 3 Minutes Intellipaat"
+}

@@ -1,0 +1,242 @@
+[
+    {
+        "timestamp": "00:52",
+        "frame_index": 1270,
+        "confidence_score": 9.286941828548079,
+        "file_name": "01_frame_01270.jpg",
+        "file_path": "summaries\\keyframes\\01_frame_01270.jpg",
+        "video_type": "slides"
+    },
+    {
+        "timestamp": "02:57",
+        "frame_index": 4245,
+        "confidence_score": 9.596989114589817,
+        "file_name": "02_frame_04245.jpg",
+        "file_path": "summaries\\keyframes\\02_frame_04245.jpg",
+        "video_type": "slides"
+    },
+    {
+        "timestamp": "03:29",
+        "frame_index": 5020,
+        "confidence_score": 9.411360969361194,
+        "file_name": "03_frame_05020.jpg",
+        "file_path": "summaries\\keyframes\\03_frame_05020.jpg",
+        "video_type": "slides"
+    },
+    {
+        "timestamp": "04:30",
+        "frame_index": 6485,
+        "confidence_score": 10.326613652824928,
+        "file_name": "04_frame_06485.jpg",
+        "file_path": "summaries\\keyframes\\04_frame_06485.jpg",
+        "video_type": "slides"
+    },
+    {
+        "timestamp": "05:08",
+        "frame_index": 7400,
+        "confidence_score": 10.927066099663959,
+        "file_name": "05_frame_07400.jpg",
+        "file_path": "summaries\\keyframes\\05_frame_07400.jpg",
+        "video_type": "slides"
+    },
+    {
+        "timestamp": "06:53",
+        "frame_index": 9925,
+        "confidence_score": 9.318687512615686,
+        "file_name": "06_frame_09925.jpg",
+        "file_path": "summaries\\keyframes\\06_frame_09925.jpg",
+        "video_type": "slides"
+    },
+    {
+        "timestamp": "07:55",
+        "frame_index": 11405,
+        "confidence_score": 10.936861122107878,
+        "file_name": "07_frame_11405.jpg",
+        "file_path": "summaries\\keyframes\\07_frame_11405.jpg",
+        "video_type": "slides"
+    },
+    {
+        "timestamp": "08:13",
+        "frame_index": 11840,
+        "confidence_score": 10.933611209918784,
+        "file_name": "08_frame_11840.jpg",
+        "file_path": "summaries\\keyframes\\08_frame_11840.jpg",
+        "video_type": "slides"
+    },
+    {
+        "timestamp": "09:56",
+        "frame_index": 14305,
+        "confidence_score": 9.297760683413703,
+        "file_name": "09_frame_14305.jpg",
+        "file_path": "summaries\\keyframes\\09_frame_14305.jpg",
+        "video_type": "slides"
+    },
+    {
+        "timestamp": "10:51",
+        "frame_index": 15625,
+        "confidence_score": 9.978275110899542,
+        "file_name": "10_frame_15625.jpg",
+        "file_path": "summaries\\keyframes\\10_frame_15625.jpg",
+        "video_type": "slides"
+    },
+    {
+        "timestamp": "11:11",
+        "frame_index": 16090,
+        "confidence_score": 10.160499264499723,
+        "file_name": "11_frame_16090.jpg",
+        "file_path": "summaries\\keyframes\\11_frame_16090.jpg",
+        "video_type": "slides"
+    },
+    {
+        "timestamp": "12:06",
+        "frame_index": 17410,
+        "confidence_score": 10.225053660637764,
+        "file_name": "12_frame_17410.jpg",
+        "file_path": "summaries\\keyframes\\12_frame_17410.jpg",
+        "video_type": "slides"
+    },
+    {
+        "timestamp": "13:10",
+        "frame_index": 18960,
+        "confidence_score": 10.65854497155352,
+        "file_name": "13_frame_18960.jpg",
+        "file_path": "summaries\\keyframes\\13_frame_18960.jpg",
+        "video_type": "slides"
+    },
+    {
+        "timestamp": "14:27",
+        "frame_index": 20790,
+        "confidence_score": 10.408839701892385,
+        "file_name": "14_frame_20790.jpg",
+        "file_path": "summaries\\keyframes\\14_frame_20790.jpg",
+        "video_type": "slides"
+    },
+    {
+        "timestamp": "15:47",
+        "frame_index": 22720,
+        "confidence_score": 9.749162781705415,
+        "file_name": "15_frame_22720.jpg",
+        "file_path": "summaries\\keyframes\\15_frame_22720.jpg",
+        "video_type": "slides"
+    },
+    {
+        "timestamp": "16:25",
+        "frame_index": 23625,
+        "confidence_score": 10.261685751557124,
+        "file_name": "16_frame_23625.jpg",
+        "file_path": "summaries\\keyframes\\16_frame_23625.jpg",
+        "video_type": "slides"
+    },
+    {
+        "timestamp": "17:01",
+        "frame_index": 24500,
+        "confidence_score": 9.031114306479505,
+        "file_name": "17_frame_24500.jpg",
+        "file_path": "summaries\\keyframes\\17_frame_24500.jpg",
+        "video_type": "slides"
+    },
+    {
+        "timestamp": "18:41",
+        "frame_index": 26880,
+        "confidence_score": 9.68862851457385,
+        "file_name": "18_frame_26880.jpg",
+        "file_path": "summaries\\keyframes\\18_frame_26880.jpg",
+        "video_type": "slides"
+    },
+    {
+        "timestamp": "19:51",
+        "frame_index": 28560,
+        "confidence_score": 9.933370070726856,
+        "file_name": "19_frame_28560.jpg",
+        "file_path": "summaries\\keyframes\\19_frame_28560.jpg",
+        "video_type": "slides"
+    },
+    {
+        "timestamp": "20:16",
+        "frame_index": 29175,
+        "confidence_score": 10.400670367695014,
+        "file_name": "20_frame_29175.jpg",
+        "file_path": "summaries\\keyframes\\20_frame_29175.jpg",
+        "video_type": "slides"
+    },
+    {
+        "timestamp": "21:57",
+        "frame_index": 31590,
+        "confidence_score": 9.983408541378083,
+        "file_name": "21_frame_31590.jpg",
+        "file_path": "summaries\\keyframes\\21_frame_31590.jpg",
+        "video_type": "slides"
+    },
+    {
+        "timestamp": "22:42",
+        "frame_index": 32670,
+        "confidence_score": 10.244200985459926,
+        "file_name": "22_frame_32670.jpg",
+        "file_path": "summaries\\keyframes\\22_frame_32670.jpg",
+        "video_type": "slides"
+    },
+    {
+        "timestamp": "23:33",
+        "frame_index": 33900,
+        "confidence_score": 10.423163931555646,
+        "file_name": "23_frame_33900.jpg",
+        "file_path": "summaries\\keyframes\\23_frame_33900.jpg",
+        "video_type": "slides"
+    },
+    {
+        "timestamp": "24:44",
+        "frame_index": 35595,
+        "confidence_score": 13.226250710181494,
+        "file_name": "24_frame_35595.jpg",
+        "file_path": "summaries\\keyframes\\24_frame_35595.jpg",
+        "video_type": "slides"
+    },
+    {
+        "timestamp": "25:16",
+        "frame_index": 36355,
+        "confidence_score": 12.53125678439881,
+        "file_name": "25_frame_36355.jpg",
+        "file_path": "summaries\\keyframes\\25_frame_36355.jpg",
+        "video_type": "slides"
+    },
+    {
+        "timestamp": "26:06",
+        "frame_index": 37555,
+        "confidence_score": 12.555005005218087,
+        "file_name": "26_frame_37555.jpg",
+        "file_path": "summaries\\keyframes\\26_frame_37555.jpg",
+        "video_type": "slides"
+    },
+    {
+        "timestamp": "27:48",
+        "frame_index": 40015,
+        "confidence_score": 12.415528827165986,
+        "file_name": "27_frame_40015.jpg",
+        "file_path": "summaries\\keyframes\\27_frame_40015.jpg",
+        "video_type": "slides"
+    },
+    {
+        "timestamp": "28:27",
+        "frame_index": 40950,
+        "confidence_score": 12.33713813562611,
+        "file_name": "28_frame_40950.jpg",
+        "file_path": "summaries\\keyframes\\28_frame_40950.jpg",
+        "video_type": "slides"
+    },
+    {
+        "timestamp": "29:56",
+        "frame_index": 43065,
+        "confidence_score": 12.095243870426154,
+        "file_name": "29_frame_43065.jpg",
+        "file_path": "summaries\\keyframes\\29_frame_43065.jpg",
+        "video_type": "slides"
+    },
+    {
+        "timestamp": "30:09",
+        "frame_index": 43385,
+        "confidence_score": 12.913253163374812,
+        "file_name": "30_frame_43385.jpg",
+        "file_path": "summaries\\keyframes\\30_frame_43385.jpg",
+        "video_type": "slides"
+    }
+]

@@ -8,11 +8,24 @@ from dotenv import load_dotenv
 # Load environment variables from .env file (if running locally)
 load_dotenv()
 
+
+def _get_secret(key: str) -> str | None:
+    """Read secret from environment variable first, falling back to Streamlit secrets."""
+    val = os.getenv(key)
+    if val:
+        return val
+    try:
+        import streamlit as st
+        return st.secrets.get(key)
+    except Exception:
+        return None
+
+
 # ==================== LLM API ====================
 
 # Groq API (FREE — 30 requests/min, 14,400/day)
 # Get your key at: https://console.groq.com/keys
-GROQ_API_KEY = os.getenv("GROQ_API_KEY")
+GROQ_API_KEY = _get_secret("GROQ_API_KEY")
 
 # Model to use on Groq
 # Options: "llama-3.3-70b-versatile", "llama-3.1-8b-instant", "mixtral-8x7b-32768"
@@ -28,7 +41,7 @@ GROQ_FAST_MODEL = "llama-3.1-8b-instant"
 
 # Secondary Groq API Key specifically dedicated to the Chat Interface
 # Prevents rate limit collisions with the main pipeline
-GROQ_CHAT_API_KEY = os.getenv("GROQ_CHAT_API_KEY")
+GROQ_CHAT_API_KEY = _get_secret("GROQ_CHAT_API_KEY") or GROQ_API_KEY
 
 # Chat model to use
 GROQ_CHAT_MODEL = "llama-3.1-8b-instant"

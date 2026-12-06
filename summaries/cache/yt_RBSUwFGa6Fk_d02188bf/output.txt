@@ -1,0 +1,278 @@
+## Introduction to Data Science
+Data science is the field of study that involves extracting knowledge and insights from noisy data and turning those insights into actions that a business or organization can take. It is the intersection of three disciplines: computer science, mathematics, and business expertise. True data science initiatives involve collaboration across all these areas.
+
+### Types of Data Science
+There are different types of data science, including descriptive analytics, diagnostic analytics, predictive analytics, and prescriptive analytics. Descriptive analytics involves understanding what is happening in a business, while diagnostic analytics involves understanding why something happened. Predictive analytics involves using historical patterns to predict future outcomes, and prescriptive analytics involves recommending the best course of action.
+
+### Data Science Lifecycle
+The data science lifecycle starts with business understanding, where the right questions are identified. This is followed by data mining, where the necessary data is procured. The data is then cleaned and prepared for analysis. The next step is exploration, where analytical tools are used to answer questions. Advanced analytical tools, such as machine learning, may be used to make predictions and prescribe actions. Finally, the insights and outcomes are visualized.
+
+## Roles in Data Science
+In an organization, there are different roles involved in the data science lifecycle, including business analysts, data engineers, and data scientists. Business analysts are involved in formulating questions and visualizing insights, while data engineers help find, clean, and prepare the data. Data scientists are involved in exploration, advanced machine learning techniques, and visualization.
+
+
+📌 KEY MOMENTS
+========================================
+  ▶ Introduction to Data Science (00:00)
+  ▶ Definition of Data Science (00:11)
+  ▶ Types of Data Science (02:13)
+  ▶ Data Science Lifecycle (05:33)
+  ▶ Business Understanding (05:46)
+  ▶ Data Mining and Cleaning (06:54)
+  ▶ Exploration and Advanced Analytics (07:11)
+  ▶ Roles in Data Science (07:42)
+========================================
+
+
+📐 KEY FORMULAS & DEFINITIONS
+========================================
+
+  📖 [DEFINITION] Data Science
+     The field of study that involves extracting knowledge and insights from noisy data and then turning those insights into actions that our business or organization can take
+     → Intersection of computer science, mathematics, and business expertise
+
+  📖 [DEFINITION] Descriptive Analytics
+     What is happening in my business
+     → Involves accurate data collection to make sure that we know what's happening
+
+  📖 [DEFINITION] Diagnostic Analytics
+     Why did something happen
+     → Involves drilling down to the root cause of our problem
+
+  📖 [DEFINITION] Predictive Analytics
+     What is likely to happen next
+     → Involves using historical patterns in our data to predict outcomes in the future
+
+  📖 [DEFINITION] Prescriptive Analytics
+     What do I need to do next
+     → Involves using advanced analytical tools to prescribe actions for the future
+
+  📏 [RULE] Data Science Lifecycle
+     Business understanding, data mining, data cleaning, exploration, visualization
+     → A process to take noisy data, turn it into knowledge and insights, and then turn it into meaningful action for our business
+
+  📏 [RULE] Business Understanding
+     Critical to make sure that we are asking the right question before we go down a lengthy data science initiative
+     → Requires business expertise and domain expertise
+
+  📏 [RULE] Data Mining
+     The process of actually going out into our data landscape and procuring the data that we need for our analysis
+     → Involves finding and collecting data
+
+  📏 [RULE] Data Cleaning
+     The process of preparing and cleaning data before it's ready for analysis
+     → Involves removing duplicates, handling missing values, and formatting data
+
+  📏 [RULE] Exploration
+     The part of the process that allows us to use different analytical tools to start helping us answer some of the types of questions that we might ask
+     → Involves using advanced analytical tools to explore data
+
+  📏 [RULE] Visualization
+     The process of taking our insights and outcomes of our analysis and presenting them in a way that's useful for the business
+     → Involves using data visualization tools to present findings
+
+  📖 [DEFINITION] Business Analyst
+     Formulates questions, has domain expertise, helps with business understanding, and visualizes insights
+     → Involved in the data science lifecycle
+
+  📖 [DEFINITION] Data Engineer
+     Helps find data, clean data, and assists with exploration
+     → Involved in the data science lifecycle
+
+  📖 [DEFINITION] Data Scientist
+     Helps with exploration, uses advanced machine learning techniques, and assists in visualization
+     → Involved in the data science lifecycle
+
+========================================
+
+
+🗺️ CONCEPT MAP
+========================================
+
+  📌 Data Science Lecture Concept Map
+
+  🔵 Main Concepts:
+     • Data Science
+  🟡 Sub Topics:
+     • Computer Science
+     • Mathematics
+     • Business Expertise
+     • Predictive Analytics
+     • Descriptive Analytics
+     • Diagnostic Analytics
+     • Prescriptive Analytics
+  🟢 Details:
+     • Data Mining
+     • Data Cleaning
+     • Exploration
+     • Machine Learning
+     • Visualization
+     • Business Analyst
+     • Data Engineer
+     • Data Scientist
+
+  🔗 Relationships:
+     Data Science ─[is part of]→ Computer Science
+     Data Science ─[is part of]→ Mathematics
+     Data Science ─[is part of]→ Business Expertise
+     Data Science ─[includes]→ Predictive Analytics
+     Data Science ─[includes]→ Descriptive Analytics
+     Data Science ─[includes]→ Diagnostic Analytics
+     Data Science ─[includes]→ Prescriptive Analytics
+     Predictive Analytics ─[uses]→ Machine Learning
+     Descriptive Analytics ─[involves]→ Data Mining
+     Diagnostic Analytics ─[involves]→ Data Mining
+     Prescriptive Analytics ─[uses]→ Machine Learning
+     Data Mining ─[follows]→ Data Cleaning
+     Data Cleaning ─[follows]→ Exploration
+     Exploration ─[uses]→ Machine Learning
+     Machine Learning ─[follows]→ Visualization
+     Visualization ─[results in]→ Data Science
+     Business Analyst ─[involved in]→ Data Science
+     Data Engineer ─[involved in]→ Data Science
+     Data Scientist ─[involved in]→ Data Science
+
+  📊 Mermaid Diagram (paste in any markdown viewer):
+  ```mermaid
+  graph TD
+      n1["Data Science"]
+      n2["Computer Science"]
+      n3["Mathematics"]
+      n4["Business Expertise"]
+      n5["Predictive Analytics"]
+      n6["Descriptive Analytics"]
+      n7["Diagnostic Analytics"]
+      n8["Prescriptive Analytics"]
+      n9["Data Mining"]
+      n10["Data Cleaning"]
+      n11["Exploration"]
+      n12["Machine Learning"]
+      n13["Visualization"]
+      n14["Business Analyst"]
+      n15["Data Engineer"]
+      n16["Data Scientist"]
+      n1 -->|is part of| n2
+      n1 -->|is part of| n3
+      n1 -->|is part of| n4
+      n1 -->|includes| n5
+      n1 -->|includes| n6
+      n1 -->|includes| n7
+      n1 -->|includes| n8
+      n5 -->|uses| n12
+      n6 -->|involves| n9
+      n7 -->|involves| n9
+      n8 -->|uses| n12
+      n9 -->|follows| n10
+      n10 -->|follows| n11
+      n11 -->|uses| n12
+      n12 -->|follows| n13
+      n13 -->|results in| n1
+      n14 -->|involved in| n1
+      n15 -->|involved in| n1
+      n16 -->|involved in| n1
+  ```
+
+========================================
+
+
+📝 MULTIPLE CHOICE QUESTIONS
+========================================
+
+Q1. What is the primary goal of data science?
+    A) To extract knowledge and insights from noisy data
+    B) To create predictive models for future outcomes
+    C) To clean and preprocess data for analysis
+    D) To visualize data for business stakeholders
+    ✅ Answer: A
+    💡 Data science aims to extract knowledge and insights from noisy data and turn them into meaningful actions for the business.
+
+Q2. What are the three disciplines that intersect to form data science?
+    A) Computer science, mathematics, and statistics
+    B) Computer science, mathematics, and business expertise
+    C) Statistics, data engineering, and machine learning
+    D) Data mining, data warehousing, and business intelligence
+    ✅ Answer: B
+    💡 Data science is the intersection of computer science, mathematics, and business expertise.
+
+Q3. What type of analytics is concerned with understanding why something happened?
+    A) Descriptive analytics
+    B) Diagnostic analytics
+    C) Predictive analytics
+    D) Prescriptive analytics
+    ✅ Answer: B
+    💡 Diagnostic analytics aims to identify the root cause of a problem or event.
+
+Q4. What is the first step in the data science lifecycle?
+    A) Data mining
+    B) Data cleaning
+    C) Business understanding
+    D) Exploration
+    ✅ Answer: C
+    💡 Business understanding is the first step in the data science lifecycle, where the business problem or question is defined.
+
+Q5. Who is typically responsible for formulating questions and visualizing insights in the data science lifecycle?
+    A) Data scientists
+    B) Data engineers
+    C) Business analysts
+    D) All of the above
+    ✅ Answer: C
+    💡 Business analysts are responsible for formulating questions and visualizing insights in the data science lifecycle.
+
+Q6. What type of analytics is concerned with recommending the best action for a particular outcome?
+    A) Predictive analytics
+    B) Prescriptive analytics
+    C) Descriptive analytics
+    D) Diagnostic analytics
+    ✅ Answer: B
+    💡 Prescriptive analytics aims to recommend the best action for a particular outcome.
+
+Q7. What is the purpose of data cleaning in the data science lifecycle?
+    A) To prepare data for analysis
+    B) To identify patterns in the data
+    C) To visualize the data
+    D) To create predictive models
+    ✅ Answer: A
+    💡 Data cleaning is the process of preparing data for analysis by removing errors, inconsistencies, and missing values.
+
+Q8. Who may be responsible for finding data on their own in the data science lifecycle?
+    A) Data scientists
+    B) Data engineers
+    C) Business analysts
+    D) All of the above
+    ✅ Answer: A
+    💡 Data scientists may be responsible for finding data on their own in the data science lifecycle.
+
+Q9. What is the primary goal of the data science lifecycle?
+    A) To extract knowledge and insights from data
+    B) To create predictive models for future outcomes
+    C) To clean and preprocess data for analysis
+    D) To visualize data for business stakeholders
+    ✅ Answer: A
+    💡 The primary goal of the data science lifecycle is to extract knowledge and insights from data and turn them into meaningful actions for the business.
+
+Q10. What type of analytics is concerned with understanding what is happening in the business?
+    A) Descriptive analytics
+    B) Diagnostic analytics
+    C) Predictive analytics
+    D) Prescriptive analytics
+    ✅ Answer: A
+    💡 Descriptive analytics aims to understand what is happening in the business by analyzing historical data.
+
+========================================
+
+
+🖼️ KEY VISUAL FRAMES
+========================================
+
+  Extracted 8 keyframes (type: talking_head)
+
+  🎯 [00:55] 01_frame_01673.jpg (confidence: 4.77)
+  🎯 [01:56] 02_frame_03493.jpg (confidence: 5.62)
+  🎯 [02:56] 03_frame_05299.jpg (confidence: 6.13)
+  🎯 [03:56] 04_frame_07084.jpg (confidence: 6.93)
+  🎯 [04:57] 05_frame_08918.jpg (confidence: 7.12)
+  🎯 [05:55] 06_frame_10640.jpg (confidence: 7.38)
+  🎯 [06:59] 07_frame_12558.jpg (confidence: 7.97)
+  🎯 [07:06] 08_frame_12768.jpg (confidence: 8.11)
+
+========================================

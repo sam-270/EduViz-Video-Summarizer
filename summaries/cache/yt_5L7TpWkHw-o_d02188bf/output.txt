@@ -1,0 +1,252 @@
+## Introduction to SQL
+SQL is a database programming language used for retrieving and managing data in relational databases. It is an acronym for Structured Query Language and is the standard language used by all relational database management systems, including MySQL, MS Access, Oracle, and SQL Server. SQL is used by big companies like Facebook, Instagram, and LinkedIn to store data in the backend.
+
+### Significance of SQL
+The significance of SQL lies in its ability to process vast amounts of complicated data efficiently and effectively. It is a programming language that provides explicit instructions for accomplishing specific operations on computers or equipment. SQL is beneficial to businesses, particularly in the development of system database management services.
+
+### Applications of SQL
+SQL has various applications, including accessing data stored in relational database management systems, describing data, defining and manipulating data in a database, and embedding SQL modules, libraries, and pre-compilers within other languages. Users can also build and delete cross-database and tables, create database views, stored procedures, and functions, and set permissions for tables, methods, and views.
+
+### Career Opportunities
+The job market for SQL enthusiasts looks good, with opportunities available in all geographies. Obtaining a certification in SQL can lead to an average salary hike of around 40-50%. SQL is the most important query language to learn for those who want to work in the field of data science.
+
+
+📌 KEY MOMENTS
+========================================
+  ▶ Introduction to SQL (00:00)
+  ▶ SQL Definition (00:03)
+  ▶ Relational Database (00:10)
+  ▶ SQL Standard (00:14)
+  ▶ Importance of SQL (00:54)
+  ▶ SQL Applications (02:28)
+  ▶ Career Opportunities (02:37)
+  ▶ Salary Expectancy (02:59)
+========================================
+
+
+📐 KEY FORMULAS & DEFINITIONS
+========================================
+
+  📖 [DEFINITION] SQL
+     Structured Query Language
+     → A database programming language for retrieving and managing data in relational databases
+
+  📖 [DEFINITION] Relational Database Management System
+     A system that uses SQL as its standard language
+     → Examples include MySQL, MS Access, Oracle, Sybase, Informis, Postgres, and SQL Server
+
+  📖 [DEFINITION] Dialect
+     A variation of SQL used by specific database management systems
+     → Examples include TSQL, PLSQL, and JETSQL
+
+  📖 [DEFINITION] Programming Language
+     A set of explicit instructions for accomplishing specific operations on computers or equipment
+     → Used to control the behavior and output of a computer
+
+  📖 [DEFINITION] Algorithm
+     A precise set of instructions for solving a problem or completing a task
+     → Used to control the behavior and output of a computer
+
+  📏 [RULE] Referential Integrity
+     A foreign key must reference an existing primary key in the related table
+     → Ensures consistency between related tables
+
+  📏 [RULE] Primary Key
+     A column or set of columns that uniquely identifies each row in a table
+     → Cannot contain NULL values and must be unique across all rows
+
+  📏 [RULE] Foreign Key
+     A column or set of columns that references the primary key of another table
+     → Used to establish relationships between tables
+
+  📖 [DEFINITION] Database View
+     A virtual table based on the result of a query
+     → Used to simplify complex queries and improve data security
+
+  📖 [DEFINITION] Stored Procedure
+     A set of SQL statements that can be executed as a single unit
+     → Used to encapsulate complex logic and improve performance
+
+  📖 [DEFINITION] Function
+     A reusable block of code that performs a specific task
+     → Used to simplify complex logic and improve code reusability
+
+  📖 [DEFINITION] Permission
+     A set of access controls that determine what actions can be performed on a database
+     → Used to ensure data security and integrity
+
+  📖 [DEFINITION] SQL Certification
+     A formal recognition of an individual's expertise in SQL
+     → Used to demonstrate proficiency and increase job prospects
+
+  📏 [RULE] Salary Expectancy
+     40-50% average salary hike after obtaining a SQL certification
+     → Based on industry trends and job market analysis
+
+========================================
+
+
+🗺️ CONCEPT MAP
+========================================
+
+  📌 SQL Lecture Concept Map
+
+  🔵 Main Concepts:
+     • SQL Definition
+     • SQL Applications
+     • SQL Benefits
+     • Career Opportunities
+  🟡 Sub Topics:
+     • Database Programming
+     • Relational Databases
+     • Data Access
+     • Data Manipulation
+     • Embedded Language
+     • Efficient Data Processing
+     • Job Market Growth
+     • Salary Expectancy
+
+  🔗 Relationships:
+     SQL Definition ─[is type of]→ Database Programming
+     SQL Definition ─[relates to]→ Relational Databases
+     Database Programming ─[leads to]→ SQL Applications
+     SQL Applications ─[includes]→ Data Access
+     SQL Applications ─[includes]→ Data Manipulation
+     SQL Applications ─[includes]→ Embedded Language
+     Data Access ─[depends on]→ SQL Benefits
+     Data Manipulation ─[depends on]→ SQL Benefits
+     Embedded Language ─[depends on]→ SQL Benefits
+     SQL Benefits ─[leads to]→ Efficient Data Processing
+     Efficient Data Processing ─[is part of]→ Career Opportunities
+     Career Opportunities ─[includes]→ Job Market Growth
+     Job Market Growth ─[includes]→ Salary Expectancy
+
+  📊 Mermaid Diagram (paste in any markdown viewer):
+  ```mermaid
+  graph TD
+      n1["SQL Definition"]
+      n2["Database Programming"]
+      n3["Relational Databases"]
+      n4["SQL Applications"]
+      n5["Data Access"]
+      n6["Data Manipulation"]
+      n7["Embedded Language"]
+      n8["SQL Benefits"]
+      n9["Efficient Data Processing"]
+      n10["Career Opportunities"]
+      n11["Job Market Growth"]
+      n12["Salary Expectancy"]
+      n1 -->|is type of| n2
+      n1 -->|relates to| n3
+      n2 -->|leads to| n4
+      n4 -->|includes| n5
+      n4 -->|includes| n6
+      n4 -->|includes| n7
+      n5 -->|depends on| n8
+      n6 -->|depends on| n8
+      n7 -->|depends on| n8
+      n8 -->|leads to| n9
+      n9 -->|is part of| n10
+      n10 -->|includes| n11
+      n11 -->|includes| n12
+  ```
+
+========================================
+
+
+📝 MULTIPLE CHOICE QUESTIONS
+========================================
+
+Q1. What is the purpose of entity integrity constraint?
+    A) Ensures data types match
+    B) Prevents null primary keys
+    C) Links foreign keys to primary keys
+    D) Ensures unique column values
+    ✅ Answer: B
+    💡 Entity integrity constraint ensures that primary key values cannot be NULL.
+
+Q2. What is the standard database language used by all relational database management systems?
+    A) TSQL
+    B) PLSQL
+    C) SQL
+    D) JETSQL
+    ✅ Answer: C
+    💡 SQL is the standard database language used by all relational database management systems.
+
+Q3. What is the expected average salary hike for SQL enthusiasts after obtaining a certification?
+    A) 20-30%
+    B) 30-40%
+    C) 40-50%
+    D) 50-60%
+    ✅ Answer: C
+    💡 After obtaining a certification in SQL, the average salary hike expected is around 40-50%.
+
+Q4. Which of the following is a dialect of SQL used by MS SQL Server?
+    A) PLSQL
+    B) TSQL
+    C) JETSQL
+    D) MySQL
+    ✅ Answer: B
+    💡 TSQL is a dialect of SQL used by MS SQL Server.
+
+Q5. What is the significance of SQL in the field of data science?
+    A) It is not important in data science
+    B) It is used for data visualization
+    C) It is the most important query language to learn
+    D) It is used for data mining
+    ✅ Answer: C
+    💡 SQL is the most important query language to learn if you want to work in the field of data science.
+
+Q6. Which of the following companies use SQL to store data in the backend?
+    A) Amazon and Google
+    B) Facebook, Instagram and LinkedIn
+    C) Microsoft and Apple
+    D) IBM and Oracle
+    ✅ Answer: B
+    💡 Facebook, Instagram, and LinkedIn use SQL to store data in the backend.
+
+Q7. What is the purpose of SQL in a relational database management system?
+    A) To create and delete tables
+    B) To define and manipulate data
+    C) To link foreign keys to primary keys
+    D) To ensure data types match
+    ✅ Answer: B
+    💡 SQL allows users to define and manipulate the data in a database.
+
+Q8. Which of the following is a benefit of using SQL in business?
+    A) It reduces data processing time
+    B) It increases data storage capacity
+    C) It helps process vast amounts of complicated data more efficiently and effectively
+    D) It reduces data security risks
+    ✅ Answer: C
+    💡 SQL helps computer and machines to process vast amounts of complicated data more efficiently and effectively.
+
+Q9. What is the standard for SQL adopted by the US?
+    A) ANSI standard in 1985
+    B) ANSI standard in 1986
+    C) ISO standard in 1986
+    D) ISO standard in 1987
+    ✅ Answer: B
+    💡 The Relational Database Management System standard language is SQL, adopted by us as ANSI standard in 1986.
+
+Q10. What is the expected job market growth for SQL enthusiasts?
+    A) Slow growth
+    B) Moderate growth
+    C) Exponential growth
+    D) No growth
+    ✅ Answer: C
+    💡 The job market looks good for SQL enthusiasts and it is expected to grow exponentially in the coming years.
+
+========================================
+
+
+🖼️ KEY VISUAL FRAMES
+========================================
+
+  Extracted 3 keyframes (type: slides)
+
+  🎯 [00:34] 01_frame_00852.jpg (confidence: 8.57)
+  🎯 [01:28] 02_frame_02202.jpg (confidence: 8.86)
+  🎯 [02:53] 03_frame_04326.jpg (confidence: 9.40)
+
+========================================

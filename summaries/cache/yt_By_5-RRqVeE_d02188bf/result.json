@@ -1,0 +1,296 @@
+{
+  "transcript": "Hey everyone, welcome back to another video and in this video we are looking at the third sorting algorithm which is known as insertion sort. So in this video we will look at why we are doing insertion sort, what are the benefits of insertion sort, the number of comparisons it makes like the space complexity and everything but we already discussed about space complexity for all the algorithms, the six algorithms that we will be doing initially that is constant why is it so and whatever that is already covered in bubble sort so make sure you check out the link in the description there's an entire playlist for a complete data structures and algorithms boot camp let's get started with insertion sort let's see why why we are calling it insertion sort and what is like the idea behind it and what is the intuition behind it so we already covered like bubble sort and selection sort we already saw what we were doing over there so in bubble sort we saw the intuition the intuition was that with every single pass the last the biggest element was going at the last after first pass the largest element will go at the last index after the second part the second largest element will go at the second large index after the third pass the third large element will go in the third last index this was bubble sort same thing was happening with selection sort first first largest element will go at the last index second second largest will go at the second last index but with with selection sort what we were doing is we're actually searching for that element and then putting it over there insertion sort is something different insertion sort basically means that we are sorting the array like partially okay we are partially sorting the array so for example if I have something like if I have something like let's say 5 3 4 1 and 2 I want to sort this these are the indices values so insertion sort basically says that try sorting it in like parts and parts first sort the initial part of the array first sort the index number 0 then sort till index number 2 then sort till index number 3 then sort till index number 4 for example it's going to say first sort till index number 1 then sort till index number 2 then sort till index number 3 then sort till index number 4 that is the idea okay i hope you are able to understand what we are doing how we are doing we'll just cover in a bit so for example it's saying let's say i have sorted till this index okay this will become something like 3 4 5 and then this will become 1 comma 2 now i'm going to start with this index so the idea is put this index in the correct position of it left of its left hand side so basically i'm inserting this element in the correct position of its left hand side maybe that's the reason it's called insertion sort or whatever not sure but this is the idea that is exactly what is happening for every index that you are at put that index element at the correct index of left hand side okay for example another intuition the thing that should come to your mind what we are doing over here the idea is what is the intuition in the behind the to understand this thing idea is that after first pass after pass after first pass that is i is equal to 0 so after i is equal to 0 this will be sorted this will be sorted after second pass this basically means what i is equal to 1 it means that this will be sorted first this is sorted now this will be sorted 4 1 2 this thing will be sorted so it will become 3 4 5 1 2 sorted okay so after every pass you can see the array is getting sorted that is exactly what we are doing over here after every pass the array will get sorted and after the next pass this will be getting sorted after the next pass this will be getting sorted. Okay that is for every single pass like in bubble sort also we were doing every pass what was happening in bubble sort with every pass biggest item was coming at the respective index here with every pass the left hand side of the array is getting sorted. First this will be sorted after the next part this will be sorted after the next part this will be sorted after the next part this will be sorted let's see how it is working internally so I have 5 3 4 1 2 let's see the entire algorithm how it's working okay let's see how this is working so basically the idea is that when I is equal to 0 I'm going to start J from I plus 1 so from 1 so here my j is going to start this is the zeroth passé means the first passo i is equal to zero means the first passes first passes and what is our objective in the pas number one sort this what is our objective in pas number two? sort this what is our objective in pass number three? Pass 3 means what i is equal to two sort this what is our objective in parameter 4 sort this and Pass four basically means what? number four basically means I is equal to three so if I write this as past number one number two past number three past number four okay this basically means sort array till index one sort array till index two so very simple pass one means sort array till index number 1 when I is equal to 0 loop has run this will be sorted till index number 1 when I is equal to 1 loop has run it will be sorted till index number 2 when I is equal to 3 loop has run it will be sorted till index number 3 when I is equal to 3 loop has run it will be sorted till index number 4. Do we need I is equal to 4. We don't need i is equal to 4 over here or you are able to understand. So till 3 only we need. 3 basically means past number 4 means the entire array will be sorted. So i will be running from where to where? I will run from 0 till where? n minus 2 where n is the length of the array why we will cover we will cover this why no worries it very simple so in order to understand why this is running till where it's running and how j will work let's see 5 3 4 1 2 i hope you are able to understand this is to make you understand what every i is doing to understand what every i is doing okay this is the outer loop outer loop just gonna add insertion sort here yeah that's correct okay so it's like 5 3 4 1 2 let's see the working of it okay initially i will say i is equal to 0 j will be equal to i plus 1 which is 1 my j is going to lie somewhere over here for i is equal to 0 j will lie somewhere over here it will keep checking j at all the time will keep checking on its left it's going to check hey is 3 smaller than 5 yes it is swap this will become 3 5 4 1 2 now j will come over here and that would be it can you really check 0 with anything previous no so at all the time j has to be greater than 0 okay and i has to be less than equal to n minus 2 why i will tell you right now then in the next case what will happen i will be plus 1 j will be 1 plus 1 2 so j is going to start over here now j is going to start from index number 2 which is this j will start from here let me change the color j will start from here nothing nothing major over here i is equal to one means what sort the array till index number two till here you have to sort the array as you can see i is equal to zero means sort the array till index number one isn't it true it is sorted till index number one after this loop is run after the j loop has run for i is equal to one it will be sorted till index number two let's see so basically we're going to say hey is four greater than 4 less than 5 it's going to be like yes it is swap it so it will become 3 4 5 1 2 j will then come over here it's going to be like hey is 4 smaller than 3 no it's not break the loop very important point when element j is not smaller than element j minus 1 break the loop do why we are breaking the loop so basically i am saying if at any point of time you are saying that j is actually not smaller than the previous element then you don't have to check all the other elements at the left can anyone tell why pause this video okay reason is because this is sorted reason because this left hand side array is already sorted okay for example if you have something like this you have something like example of a case can be if you have something like this if you have something like 2 3 4 5 6 let's say your j is over here you're checking hey is j smaller than 5 you're going to be like no it's not then does it really make sense to move j over here and check whether 5 is smaller than 4 then j over here whether 4 is smaller than 3 then j over here whether 3 is smaller than 2 no i know i know that if i'm checking for j is equal to this that if this is smaller than this I always know that whenever j starts new this is already sorted already sorted hence if this j is not if this j is not smaller or bigger than if this j is not smaller than this it will not be smaller than this it will not be smaller than this it will not be smaller than this even if not checking addition anyone if you're checking something like this is this j is 6 smaller than 5 it's going to be like no it's not then then do you need to check whether 6 is smaller than 4 do you need to check whether 6 is smaller than 3 do you need to check whether 6 is smaller than 2 no so whenever such condition is hit when j is not smaller than its previous element break the loop break the loop i hope you are able to understand this thing now okay and one more thing i want to share is that now after this what will happen 3, 4 and 5 so with index number 1 till index number 2 it should be sorted that is true till index number 2 it's sorted till index number 1 it's sorted if I put i is equal to 2 now and j is equal to going to be 2 plus 1 3 so now j is going to be over where it's going to be like 3, 4, 5, 1, 2 3, 4, 5, 1, 2 j is going to start from index number 3 0, 1, 2, 3, 3 it's going to be like 1 smaller than 5 yes it is swap that's going to be like 3 4 1 5 2 j will come over here j will now come over here index number 3 but j will over here it's 1 smaller than 4 yes it is swap this will become 3 1 4 5 2 j will come over it is is j 1 smaller than 3 again is 1 smaller than 4 then again is one smaller than three yes it is swap one three four five two j will come over here what is the condition for j j has to be greater than zero hence it will break for i is equal to two can you see that till index number three it's sorted till index three it's sorted okay now i will be equal to what i will be equal to what it was 2 previously now it will be 3 and j is going to be equal to 4 now notice something here you will have for this thing you will have something like 1 3 4 5 2 and j will come over where at index number 4 j is always equal to i plus 1 imagine i say i is equal to 4 then j is going to be equal to 5 this is out of bound index out of bound hence never hence i is less than equal to n minus 2 where n is the length of array so are you able to understand now why i is only going till this index which is length minus 2 because i am taking j plus 1 if i came over here j plus 1 give index out of bound that is why the i loop will only run till n minus 2 this is the n minus 2 index right 0 1 2 3 4 n is equal to 5 n minus 2 is equal to 3 and that is correct i is only running till 3 okay so it will be like is 2 smaller than 5 yes it is so it will become it will become 1 3 4 2 5 j will come over here it 2 smaller than 4 yes it is 1 3 2 4 5 j will come over here j is just getting 1 minus 1 okay just minus 1 previous go to previous previous elements is 2 smaller than 3 yes it is swap 1 2 3 4 5 is 2 smaller than 1 no it's not break break whenever j is not smaller than the previous element break that is the answer okay in the next case i will be equal to 4 but the condition says that i should be less than equal to n minus 2 hence it will break over here why it will break you already know because if i take i is equal to 4 j will give index out of and already array is sorted till i minus 2 only because i'm taking j plus 1 okay so that is basically how this thing works all right let's talk about the complexity analysis so complexity in the worst case it's giving o of n squared n is the number of elements y in the worst case can be like descending sorted okay so descending sorted means something like five four three two one this will take how many comparisons this will take one comparison then it will take two comparison 1 comparison 3 comparison then it will take 1 comparison 2 comparison 3 comparison 1 comparison 2 3 4 1 5 2 comparison 3 comparison 4 comparison we'll take 4 comparison okay so it's taking one comparison two comparison in the end it's taking how much comparisons n minus 1 comparison so sum is actually 1 till n minus 1 what is the sum till 1 and 1 till n minus one sum of n numbers is what n into n plus one by two here n is actually equal to n minus one so n into n plus one divided by two this is equal to n into n minus one divided by two this is the total number of comparisons total number of comparisons and this is actually equal to this is actually equal to big O of n square minus n divided by 2 equal to big O of n square if you already know time complexity how we get n squared if you don't know come watch the time complexity lecture we will cover this in detail don't worry complexity for bubble sort insertion sort selection sort and all the other sorting algorithms that we'll be doing we will cover this in detail again we will cover it in detail like we will do a revision back and we will cover in detail why this is o of n square or whatever for now if you don't know about time complexity just think of it as the total number of comparisons okay cool so what is the best complexity this is where it shines this is what is special about this algorithm Let's talk about the best case complexity. Best case is when array is already sorted. Let's see the total number of comparisons it will make if the array is already sorted. Let's say I have something like this. J will be over here, it will be like hey is 2 greater than 1? No it's not break. Then J will come over here, sorry is 2 smaller than 1? Then J will come over here. Is 3 smaller than 2? No, it's not break is 4 smaller than 3. No, it's not break is 5 smaller than 4. No, it's not break. How many comparisons did it make n minus 1 linear complexity is often again same thing same thing applies over here also. We will cover it in like what is linear complexity? What is big O notation or whatever for now you can say it will at max make total number of comparisons. So in order to give you a bit of understanding, you already know what time complexity is, we covered it in binary search, but let's say you have an array of size 1000. So in the best case, let's say it's already sorted at max, it will make 999 comparisons. In the worst case, it will make something around,, 1000 into 999 divided by two comparisons. So as you can see, as the size is increasing, comparisons is also increasing. don't worry about it right now just focus on what is the number of comparisons what actually what actually means by big O notation how the we already discussed this in binary search so if you want to get a brief hint about this what's the binary search lecture why am I telling this again and again we already did discuss it like a graph and everything we discussed it in binary search but we will cover it in detail in the space and time complexity lecture if you're watching this after a few months we have already covered it so the link is in the description for the entire playlist make sure you check it out okay so now why do we use it why use it right that's a good point why use insertion sort so the first point is that it's adaptive means steps get reduced as we all saw if array is sorted we all saw that so if j is not smaller than j minus 1 break the loop steps are reduced okay so number of swaps are reduced as compared to bubble sort okay number of swaps reduced as compared to bubble sort okay another advantage include that it's stable we already covered what is stable in bubble sort algorithm so if you want to learn about what are stable sorting algorithms what is stable sorting check out the bubble sort video everything we have covered okay and it's basically like it's used for smaller values of n so used for smaller values of n works good when array is partially sorted means parts of the array let's say are sorted some some parts of the array are sorted and the array is not sorted completely partially sorted this is why this is the reason it takes part in hybrid sorting algorithms all the algorithms we have done so far they don really work well with large data For large data we be learning about more algorithms that are actually used at a lot of places like merge sort, quick sort and all these other things. So hybrid sorting algorithm basically means that it takes like merge sort or quick sort and combines some parts with the insertion sort. Because insertion sort works really well on small data. We will cover this in detail when we do merge sort. When we do merge sort, that way you'll be able to understand how array is getting divided. But for that, we need recursion. That is why we will do merge sort and quick sort and heap sort and whatever after recursion. We'll cover that in detail. Don't worry. So for now, you can see that it takes part in the hybrid sorting algorithms. So if you have a sort method in the inbuilt languages, very high possibility that it's using insertion sort at some places. okay with merging of with with collaboration with like some other sorting algorithm like merge sort or quick sort might be using insertion sort as well these are known as hybrid sorting algorithms okay like in javascript or java like they have internal sort methods you definitely can check it out that it uses something like insertion sort or sort of like algorithm internally so i think that was about it and we covered everything why to use it and complexity and number of steps and whatever now let's look at the code sample okay so let me just create another function over here and we're just going to say that this is equal to static void insertion sort just going to add an array over here in the parameter that is it and now i'm just going to run the outside loop i can say over here nothing new over here i'm just copying this only okay i'm just copying this that i should learn run less than equal to n minus 2 okay no problem pi is equal to 0 i is less than nums or not nums array dot length minus 1 so i'm saying less than arrays dot length minus 1 hence it will run till array dot length minus 2 or i can do something like less than equal to array dot length minus 2 i can do that as well but this looks more clean okay same thing j is always going to be greater than 0 and j is always going to be subtracting itself with minus 1 and j is always starting as i plus 1 no problem no problem start j as i plus 1 and j is always greater than 0 and j is always getting subtracted by 1 that is it that is it if array of j is actually smaller than the previous element in that case what do we do we swap array of j and j minus 1 that's it otherwise what do we do otherwise we break we know that if we have already covered this like over here here when the element j is not smaller than the element j minus 1 break does not really make sense to check the entire thing like here is 6 smaller than 5 no it's not does it really make sense to check whether 6 is smaller than 4 or 3 or 2 or whatever no or does it really make sense to check these elements is 5 smaller than 4 is 4 smaller no because left hand side will already be sorted whatever j you are at the left hand side of that will already be sorted and we are just inserting this j at the correct index of the left hand side sorted array that's why we're saying it's insertion sort that is pretty much about it let's run this insertion sort 4 5 1 2 3 is that what we're taking we are taking 5 3 4 1 2 okay no problem but this is sorted 5 3 4 1 2 we can take that as well 5, 3, 4, 1, 2 let's run this should give me 1, 2, 3, 4, 5 1, 2, 3, 4, 5 right let's write some empty array give empty array checking some edge cases right let's say negatives 0, negative 23, 56 and 18 let's run this works well let's take only let's say we take only two elements working fine let's try to debug it let's see how this is working like internally debug so debug it will first sort for i is equal to zero notice something for i is equal to zero for i is equal to zero i said that i is equal to zero means till index number one till index number i plus one it will be sorted so if i is equal to zero then till index number one it will be sorted means it will be 3 5 4 1 2 let's see it's going to swap this that's it 3 5 4 1 2 now index is i is equal to 1 means till index number 2 it will be sorted let's see so it's going to be like j is equal to 2 means starting from here is 4 smaller than 5 yes it is then it will swap is 4 smaller than 3 no it's not it will break now till index number when i was index number one means till index number two it will be sorted it will be what three four five one two three four five one two correct now i is equal to two then index number three till index number three it will be sorted it will be one three four five two is one smaller than five yes it is swap so one and five got swapped as you can see over here 1 came over here 5 came over here is 1 smaller than 4 j was 3 now j is equal to 3 minus 1 2 so is 1 smaller than 4 yes it is it will be swapped and j will be 2 minus 1 1 over here so it will be 3 1 4 5 2 3 1 4 5 2 now j is equal to 1 is 1 smaller than 3 like the 1 index index number 1 smaller than whatever is index number 0 yes it is it will be 1 3 4 5 1 3 4 5 now j is equal to what j is equal to 0 but j should be greater than 0 hence this will this loop will break this internal loop there we go now i is equal to 3 so now you can see if i was equal to 2 until index number 3 it sorted yep that is true i is equal to 3 means 2 so j is going to be equal to 3 plus 1 4 j is equal to 4 means index over here is 2 smaller than j minus 1 is 2 smaller than 5 yes it is it will swap is 2 smaller than 4 yes it will swap is 2 smaller than 3 yes it will swap is 2 smaller than 1 no it's not it will break that's it end of program array sorted that's it you also saw that the value of i did not go till i is equal to 4 because it is only running till n minus 2 why because it's already covered over here otherwise it will give array out of bound for j obviously if i is 4 j will be 5 array out of bound okay that was pretty much about it and make sure you like share and subscribe and comment and in the next video we'll see some more sorting algorithms and some interview problems as well thanks a lot for watching and make sure you comment and make sure you check out the links in the description we have an entire dsa bootcamp playlist i'll see you in the next one",
+  "summary": "## Introduction to Insertion Sort\nInsertion sort is a simple sorting algorithm that works by dividing the input into a sorted and an unsorted region. Each subsequent element from the unsorted region is inserted into the sorted region in its correct position.\n\n## How Insertion Sort Works\nThe algorithm starts with the first element, considering it as a sorted array of size one. Then, it iterates over the remaining elements, inserting each one into its proper position within the sorted portion of the array. This process continues until all elements are sorted.\n\n### Key Concepts\n- **Sorted and Unsorted Regions**: The array is divided into two parts: the sorted part at the left and the unsorted part at the right.\n- **Insertion**: Each element from the unsorted part is inserted into the sorted part in its correct position.\n- **Comparison**: Elements are compared to find the correct position for insertion.\n\n## Complexity Analysis\n- **Worst-Case Complexity**: O(n^2), which occurs when the array is reverse-sorted.\n- **Best-Case Complexity**: O(n), which occurs when the array is already sorted.\n\n## Advantages of Insertion Sort\n- **Adaptive**: It performs well when the input is already partially sorted.\n- **Stable**: The order of equal elements is preserved.\n- **Simple to Implement**: The algorithm is straightforward and easy to understand.\n\n## Use Cases\nInsertion sort is useful for small datasets or when the data is mostly sorted. It's also used in hybrid sorting algorithms, where it's combined with other sorting algorithms like merge sort or quick sort for better performance on smaller subarrays.",
+  "moments": [
+    {
+      "title": "Introduction to Insertion Sort",
+      "timestamp": 0.0,
+      "time": "00:00"
+    },
+    {
+      "title": "Division into Sorted and Unsorted Regions",
+      "timestamp": 120.0,
+      "time": "02:00"
+    },
+    {
+      "title": "Insertion Process",
+      "timestamp": 300.0,
+      "time": "05:00"
+    },
+    {
+      "title": "Comparison for Correct Position",
+      "timestamp": 420.0,
+      "time": "07:00"
+    },
+    {
+      "title": "Worst-Case Complexity Analysis",
+      "timestamp": 1000.0,
+      "time": "16:40"
+    },
+    {
+      "title": "Best-Case Complexity Analysis",
+      "timestamp": 1300.0,
+      "time": "21:40"
+    },
+    {
+      "title": "Advantages of Insertion Sort",
+      "timestamp": 1500.0,
+      "time": "25:00"
+    },
+    {
+      "title": "Use Cases for Insertion Sort",
+      "timestamp": 1700.0,
+      "time": "28:20"
+    }
+  ],
+  "formulas": [],
+  "mcqs": [],
+  "cmap_data": {
+    "nodes": [],
+    "edges": [],
+    "mermaid": ""
+  },
+  "keyframe_metadata": [
+    {
+      "timestamp": "00:52",
+      "frame_index": 1270,
+      "confidence_score": 9.286941828548079,
+      "file_name": "01_frame_01270.jpg",
+      "file_path": "summaries\\keyframes\\01_frame_01270.jpg",
+      "video_type": "slides"
+    },
+    {
+      "timestamp": "02:57",
+      "frame_index": 4245,
+      "confidence_score": 9.596989114589817,
+      "file_name": "02_frame_04245.jpg",
+      "file_path": "summaries\\keyframes\\02_frame_04245.jpg",
+      "video_type": "slides"
+    },
+    {
+      "timestamp": "03:29",
+      "frame_index": 5020,
+      "confidence_score": 9.411360969361194,
+      "file_name": "03_frame_05020.jpg",
+      "file_path": "summaries\\keyframes\\03_frame_05020.jpg",
+      "video_type": "slides"
+    },
+    {
+      "timestamp": "04:30",
+      "frame_index": 6485,
+      "confidence_score": 10.326613652824928,
+      "file_name": "04_frame_06485.jpg",
+      "file_path": "summaries\\keyframes\\04_frame_06485.jpg",
+      "video_type": "slides"
+    },
+    {
+      "timestamp": "05:08",
+      "frame_index": 7400,
+      "confidence_score": 10.927066099663959,
+      "file_name": "05_frame_07400.jpg",
+      "file_path": "summaries\\keyframes\\05_frame_07400.jpg",
+      "video_type": "slides"
+    },
+    {
+      "timestamp": "06:53",
+      "frame_index": 9925,
+      "confidence_score": 9.318687512615686,
+      "file_name": "06_frame_09925.jpg",
+      "file_path": "summaries\\keyframes\\06_frame_09925.jpg",
+      "video_type": "slides"
+    },
+    {
+      "timestamp": "07:55",
+      "frame_index": 11405,
+      "confidence_score": 10.936861122107878,
+      "file_name": "07_frame_11405.jpg",
+      "file_path": "summaries\\keyframes\\07_frame_11405.jpg",
+      "video_type": "slides"
+    },
+    {
+      "timestamp": "08:13",
+      "frame_index": 11840,
+      "confidence_score": 10.933611209918784,
+      "file_name": "08_frame_11840.jpg",
+      "file_path": "summaries\\keyframes\\08_frame_11840.jpg",
+      "video_type": "slides"
+    },
+    {
+      "timestamp": "09:56",
+      "frame_index": 14305,
+      "confidence_score": 9.297760683413703,
+      "file_name": "09_frame_14305.jpg",
+      "file_path": "summaries\\keyframes\\09_frame_14305.jpg",
+      "video_type": "slides"
+    },
+    {
+      "timestamp": "10:51",
+      "frame_index": 15625,
+      "confidence_score": 9.978275110899542,
+      "file_name": "10_frame_15625.jpg",
+      "file_path": "summaries\\keyframes\\10_frame_15625.jpg",
+      "video_type": "slides"
+    },
+    {
+      "timestamp": "11:11",
+      "frame_index": 16090,
+      "confidence_score": 10.160499264499723,
+      "file_name": "11_frame_16090.jpg",
+      "file_path": "summaries\\keyframes\\11_frame_16090.jpg",
+      "video_type": "slides"
+    },
+    {
+      "timestamp": "12:06",
+      "frame_index": 17410,
+      "confidence_score": 10.225053660637764,
+      "file_name": "12_frame_17410.jpg",
+      "file_path": "summaries\\keyframes\\12_frame_17410.jpg",
+      "video_type": "slides"
+    },
+    {
+      "timestamp": "13:10",
+      "frame_index": 18960,
+      "confidence_score": 10.65854497155352,
+      "file_name": "13_frame_18960.jpg",
+      "file_path": "summaries\\keyframes\\13_frame_18960.jpg",
+      "video_type": "slides"
+    },
+    {
+      "timestamp": "14:27",
+      "frame_index": 20790,
+      "confidence_score": 10.408839701892385,
+      "file_name": "14_frame_20790.jpg",
+      "file_path": "summaries\\keyframes\\14_frame_20790.jpg",
+      "video_type": "slides"
+    },
+    {
+      "timestamp": "15:47",
+      "frame_index": 22720,
+      "confidence_score": 9.749162781705415,
+      "file_name": "15_frame_22720.jpg",
+      "file_path": "summaries\\keyframes\\15_frame_22720.jpg",
+      "video_type": "slides"
+    },
+    {
+      "timestamp": "16:25",
+      "frame_index": 23625,
+      "confidence_score": 10.261685751557124,
+      "file_name": "16_frame_23625.jpg",
+      "file_path": "summaries\\keyframes\\16_frame_23625.jpg",
+      "video_type": "slides"
+    },
+    {
+      "timestamp": "17:01",
+      "frame_index": 24500,
+      "confidence_score": 9.031114306479505,
+      "file_name": "17_frame_24500.jpg",
+      "file_path": "summaries\\keyframes\\17_frame_24500.jpg",
+      "video_type": "slides"
+    },
+    {
+      "timestamp": "18:41",
+      "frame_index": 26880,
+      "confidence_score": 9.68862851457385,
+      "file_name": "18_frame_26880.jpg",
+      "file_path": "summaries\\keyframes\\18_frame_26880.jpg",
+      "video_type": "slides"
+    },
+    {
+      "timestamp": "19:51",
+      "frame_index": 28560,
+      "confidence_score": 9.933370070726856,
+      "file_name": "19_frame_28560.jpg",
+      "file_path": "summaries\\keyframes\\19_frame_28560.jpg",
+      "video_type": "slides"
+    },
+    {
+      "timestamp": "20:16",
+      "frame_index": 29175,
+      "confidence_score": 10.400670367695014,
+      "file_name": "20_frame_29175.jpg",
+      "file_path": "summaries\\keyframes\\20_frame_29175.jpg",
+      "video_type": "slides"
+    },
+    {
+      "timestamp": "21:57",
+      "frame_index": 31590,
+      "confidence_score": 9.983408541378083,
+      "file_name": "21_frame_31590.jpg",
+      "file_path": "summaries\\keyframes\\21_frame_31590.jpg",
+      "video_type": "slides"
+    },
+    {
+      "timestamp": "22:42",
+      "frame_index": 32670,
+      "confidence_score": 10.244200985459926,
+      "file_name": "22_frame_32670.jpg",
+      "file_path": "summaries\\keyframes\\22_frame_32670.jpg",
+      "video_type": "slides"
+    },
+    {
+      "timestamp": "23:33",
+      "frame_index": 33900,
+      "confidence_score": 10.423163931555646,
+      "file_name": "23_frame_33900.jpg",
+      "file_path": "summaries\\keyframes\\23_frame_33900.jpg",
+      "video_type": "slides"
+    },
+    {
+      "timestamp": "24:44",
+      "frame_index": 35595,
+      "confidence_score": 13.226250710181494,
+      "file_name": "24_frame_35595.jpg",
+      "file_path": "summaries\\keyframes\\24_frame_35595.jpg",
+      "video_type": "slides"
+    },
+    {
+      "timestamp": "25:16",
+      "frame_index": 36355,
+      "confidence_score": 12.53125678439881,
+      "file_name": "25_frame_36355.jpg",
+      "file_path": "summaries\\keyframes\\25_frame_36355.jpg",
+      "video_type": "slides"
+    },
+    {
+      "timestamp": "26:06",
+      "frame_index": 37555,
+      "confidence_score": 12.555005005218087,
+      "file_name": "26_frame_37555.jpg",
+      "file_path": "summaries\\keyframes\\26_frame_37555.jpg",
+      "video_type": "slides"
+    },
+    {
+      "timestamp": "27:48",
+      "frame_index": 40015,
+      "confidence_score": 12.415528827165986,
+      "file_name": "27_frame_40015.jpg",
+      "file_path": "summaries\\keyframes\\27_frame_40015.jpg",
+      "video_type": "slides"
+    },
+    {
+      "timestamp": "28:27",
+      "frame_index": 40950,
+      "confidence_score": 12.33713813562611,
+      "file_name": "28_frame_40950.jpg",
+      "file_path": "summaries\\keyframes\\28_frame_40950.jpg",
+      "video_type": "slides"
+    },
+    {
+      "timestamp": "29:56",
+      "frame_index": 43065,
+      "confidence_score": 12.095243870426154,
+      "file_name": "29_frame_43065.jpg",
+      "file_path": "summaries\\keyframes\\29_frame_43065.jpg",
+      "video_type": "slides"
+    },
+    {
+      "timestamp": "30:09",
+      "frame_index": 43385,
+      "confidence_score": 12.913253163374812,
+      "file_name": "30_frame_43385.jpg",
+      "file_path": "summaries\\keyframes\\30_frame_43385.jpg",
+      "video_type": "slides"
+    }
+  ],
+  "video_title": "Insertion Sort Algorithm - Theory + Code"
+}

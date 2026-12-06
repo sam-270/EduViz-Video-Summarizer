@@ -1,0 +1,494 @@
+{
+  "transcript": "Let's talk about data science and some of the other related terms you may have heard, such as predictive analytics, machine learning, advanced analytics, and others. So let's start with the textbook definition of data science. So data science is the field of study that involves extracting knowledge and insights from noisy data and then turning those insights into actions that our business or organization can take. Okay, so let's dig into it a little bit more and discuss what are the different areas that are covered by data science. So really data science is the intersection between three different disciplines. We start with computer science, but then we also cover the area of mathematics, and then what I think is the most important is business expertise. So the intersection of these three disciplines is data science, and true data science initiatives involve collaboration across all these three different areas. Okay, so now let's touch on the different types of data science that you can do. Now, what we need to understand here is that we have different data science methods for different questions that we might ask in an organization. And these questions can vary by complexity and the value that we get out of them. So let chart them here by complexity and value Okay so the first one that we have here is descriptive analytics So this is really about what is happening in my business, And it involves having accurate data collection to make sure that we know what's happening. So a good question we could ask here is, well, did sales go up or down? The next level is diagnostic analytics. And this is more about why did something happen? So why did sales go up or down? And it involves drilling down to the root cause of our problem. Now, the next one that we have is predictive analytics. So this is about what is likely to happen next, So what will our sales performance be next quarter? And it involves using historical patterns in our data to predict outcomes in the future. And then finally, we have prescriptive analytics. So this is about what do I need to do next? What is the recommended best action for a particular outcome? So a question we could ask here is, what do I need to do to improve sales by 10%, Okay, so now we can talk about how data science is done and who actually does it. So let's look at the data science lifecycle. And the first thing that we always must start with is business understanding. So this is really critical to make sure that we asking the right question before we go down a lengthy data science initiative And this is where you can see that having the business expertise and the domain expertise can be incredibly critical to make sure that we asking the right questions Okay, so once we've defined that, we can move on to data mining. So this is the process of actually going out into our data landscape and procuring the data that we need for our analysis. So once we've done that, we can move on to data cleaning. So the reality of the marketplace is that when we find data, it's probably not in the best format that we need it in, and it probably has some issues with it. It might have rows that have missing values. It might have duplicates in it. So there's some preparation and cleaning that we have to do before it's ready for our analysis. So once we've done that cleansing, we can move on to exploration. Okay, so this is the part of the process that allows us to use different analytical tools that can start helping us answer some of the types of questions that I mentioned here earlier. And if we actually want to get into some of these higher value questions like predictive and prescriptive, then we must start using advanced analytical tools such as machine learning tools that leverage massive amounts of computing power and massive amounts of high quality data to make predictions and prescribe actions for the future. Now once we done our exploration and perhaps our advanced analytics what do we do next Well we need to visualize our insights and outcomes of our analysis Okay, now I want to quickly touch on who does what in this lifecycle. So in an organization, you may have roles like a business analyst, you might have data engineers, and then you might have data scientists. So business analysts are obviously involved in formulating the questions. They have the domain expertise. They can help with the business understanding. But they're also involved with visualizing our insights in a way that's useful for the business, And then we have folks like data engineering folks. So these are the people that can help us find the data, clean the data, and then also help with some of the exploration. Next we move on to our data scientists. So these are the people that will really help us with the exploration, they'll help us with the advanced machine learning techniques, and they'll also assist in the visualization. So you can see there's there's some overlap between the roles and that's why it's critical to have collaboration across these roles. And what you also start seeing nowadays in the marketplace is that sometimes business analysts have to do some machine learning. They have to help out with exploration. Data scientists sometimes need to go and find the data on their own. So there's a lot of overlap, and these different roles must collaborate with each other. Okay, so I hope you can see now how the data science lifecycle can help us take noisy data, turn it into knowledge and insights, and then turn it into meaningful action for our business. Thank you.",
+  "summary": "## Introduction to Data Science\nData science is the field of study that involves extracting knowledge and insights from noisy data and turning those insights into actions that a business or organization can take. It is the intersection of three disciplines: computer science, mathematics, and business expertise. True data science initiatives involve collaboration across all these areas.\n\n### Types of Data Science\nThere are different types of data science, including descriptive analytics, diagnostic analytics, predictive analytics, and prescriptive analytics. Descriptive analytics involves understanding what is happening in a business, while diagnostic analytics involves understanding why something happened. Predictive analytics involves using historical patterns to predict future outcomes, and prescriptive analytics involves recommending the best course of action.\n\n### Data Science Lifecycle\nThe data science lifecycle starts with business understanding, where the right questions are identified. This is followed by data mining, where the necessary data is procured. The data is then cleaned and prepared for analysis. The next step is exploration, where analytical tools are used to answer questions. Advanced analytical tools, such as machine learning, may be used to make predictions and prescribe actions. Finally, the insights and outcomes are visualized.\n\n## Roles in Data Science\nIn an organization, there are different roles involved in the data science lifecycle, including business analysts, data engineers, and data scientists. Business analysts are involved in formulating questions and visualizing insights, while data engineers help find, clean, and prepare the data. Data scientists are involved in exploration, advanced machine learning techniques, and visualization.",
+  "moments": [
+    {
+      "title": "Introduction to Data Science",
+      "timestamp": 0.0,
+      "time": "00:00"
+    },
+    {
+      "title": "Definition of Data Science",
+      "timestamp": 11.0,
+      "time": "00:11"
+    },
+    {
+      "title": "Types of Data Science",
+      "timestamp": 133.0,
+      "time": "02:13"
+    },
+    {
+      "title": "Data Science Lifecycle",
+      "timestamp": 333.0,
+      "time": "05:33"
+    },
+    {
+      "title": "Business Understanding",
+      "timestamp": 346.0,
+      "time": "05:46"
+    },
+    {
+      "title": "Data Mining and Cleaning",
+      "timestamp": 414.0,
+      "time": "06:54"
+    },
+    {
+      "title": "Exploration and Advanced Analytics",
+      "timestamp": 431.0,
+      "time": "07:11"
+    },
+    {
+      "title": "Roles in Data Science",
+      "timestamp": 462.29,
+      "time": "07:42"
+    }
+  ],
+  "formulas": [
+    {
+      "type": "definition",
+      "name": "Data Science",
+      "content": "The field of study that involves extracting knowledge and insights from noisy data and then turning those insights into actions that our business or organization can take",
+      "explanation": "Intersection of computer science, mathematics, and business expertise"
+    },
+    {
+      "type": "definition",
+      "name": "Descriptive Analytics",
+      "content": "What is happening in my business",
+      "explanation": "Involves accurate data collection to make sure that we know what's happening"
+    },
+    {
+      "type": "definition",
+      "name": "Diagnostic Analytics",
+      "content": "Why did something happen",
+      "explanation": "Involves drilling down to the root cause of our problem"
+    },
+    {
+      "type": "definition",
+      "name": "Predictive Analytics",
+      "content": "What is likely to happen next",
+      "explanation": "Involves using historical patterns in our data to predict outcomes in the future"
+    },
+    {
+      "type": "definition",
+      "name": "Prescriptive Analytics",
+      "content": "What do I need to do next",
+      "explanation": "Involves using advanced analytical tools to prescribe actions for the future"
+    },
+    {
+      "type": "rule",
+      "name": "Data Science Lifecycle",
+      "content": "Business understanding, data mining, data cleaning, exploration, visualization",
+      "explanation": "A process to take noisy data, turn it into knowledge and insights, and then turn it into meaningful action for our business"
+    },
+    {
+      "type": "rule",
+      "name": "Business Understanding",
+      "content": "Critical to make sure that we are asking the right question before we go down a lengthy data science initiative",
+      "explanation": "Requires business expertise and domain expertise"
+    },
+    {
+      "type": "rule",
+      "name": "Data Mining",
+      "content": "The process of actually going out into our data landscape and procuring the data that we need for our analysis",
+      "explanation": "Involves finding and collecting data"
+    },
+    {
+      "type": "rule",
+      "name": "Data Cleaning",
+      "content": "The process of preparing and cleaning data before it's ready for analysis",
+      "explanation": "Involves removing duplicates, handling missing values, and formatting data"
+    },
+    {
+      "type": "rule",
+      "name": "Exploration",
+      "content": "The part of the process that allows us to use different analytical tools to start helping us answer some of the types of questions that we might ask",
+      "explanation": "Involves using advanced analytical tools to explore data"
+    },
+    {
+      "type": "rule",
+      "name": "Visualization",
+      "content": "The process of taking our insights and outcomes of our analysis and presenting them in a way that's useful for the business",
+      "explanation": "Involves using data visualization tools to present findings"
+    },
+    {
+      "type": "definition",
+      "name": "Business Analyst",
+      "content": "Formulates questions, has domain expertise, helps with business understanding, and visualizes insights",
+      "explanation": "Involved in the data science lifecycle"
+    },
+    {
+      "type": "definition",
+      "name": "Data Engineer",
+      "content": "Helps find data, clean data, and assists with exploration",
+      "explanation": "Involved in the data science lifecycle"
+    },
+    {
+      "type": "definition",
+      "name": "Data Scientist",
+      "content": "Helps with exploration, uses advanced machine learning techniques, and assists in visualization",
+      "explanation": "Involved in the data science lifecycle"
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "What is the primary goal of data science?",
+      "options": {
+        "A": "To extract knowledge and insights from noisy data",
+        "B": "To create predictive models for future outcomes",
+        "C": "To clean and preprocess data for analysis",
+        "D": "To visualize data for business stakeholders"
+      },
+      "answer": "A",
+      "explanation": "Data science aims to extract knowledge and insights from noisy data and turn them into meaningful actions for the business."
+    },
+    {
+      "question": "What are the three disciplines that intersect to form data science?",
+      "options": {
+        "A": "Computer science, mathematics, and statistics",
+        "B": "Computer science, mathematics, and business expertise",
+        "C": "Statistics, data engineering, and machine learning",
+        "D": "Data mining, data warehousing, and business intelligence"
+      },
+      "answer": "B",
+      "explanation": "Data science is the intersection of computer science, mathematics, and business expertise."
+    },
+    {
+      "question": "What type of analytics is concerned with understanding why something happened?",
+      "options": {
+        "A": "Descriptive analytics",
+        "B": "Diagnostic analytics",
+        "C": "Predictive analytics",
+        "D": "Prescriptive analytics"
+      },
+      "answer": "B",
+      "explanation": "Diagnostic analytics aims to identify the root cause of a problem or event."
+    },
+    {
+      "question": "What is the first step in the data science lifecycle?",
+      "options": {
+        "A": "Data mining",
+        "B": "Data cleaning",
+        "C": "Business understanding",
+        "D": "Exploration"
+      },
+      "answer": "C",
+      "explanation": "Business understanding is the first step in the data science lifecycle, where the business problem or question is defined."
+    },
+    {
+      "question": "Who is typically responsible for formulating questions and visualizing insights in the data science lifecycle?",
+      "options": {
+        "A": "Data scientists",
+        "B": "Data engineers",
+        "C": "Business analysts",
+        "D": "All of the above"
+      },
+      "answer": "C",
+      "explanation": "Business analysts are responsible for formulating questions and visualizing insights in the data science lifecycle."
+    },
+    {
+      "question": "What type of analytics is concerned with recommending the best action for a particular outcome?",
+      "options": {
+        "A": "Predictive analytics",
+        "B": "Prescriptive analytics",
+        "C": "Descriptive analytics",
+        "D": "Diagnostic analytics"
+      },
+      "answer": "B",
+      "explanation": "Prescriptive analytics aims to recommend the best action for a particular outcome."
+    },
+    {
+      "question": "What is the purpose of data cleaning in the data science lifecycle?",
+      "options": {
+        "A": "To prepare data for analysis",
+        "B": "To identify patterns in the data",
+        "C": "To visualize the data",
+        "D": "To create predictive models"
+      },
+      "answer": "A",
+      "explanation": "Data cleaning is the process of preparing data for analysis by removing errors, inconsistencies, and missing values."
+    },
+    {
+      "question": "Who may be responsible for finding data on their own in the data science lifecycle?",
+      "options": {
+        "A": "Data scientists",
+        "B": "Data engineers",
+        "C": "Business analysts",
+        "D": "All of the above"
+      },
+      "answer": "A",
+      "explanation": "Data scientists may be responsible for finding data on their own in the data science lifecycle."
+    },
+    {
+      "question": "What is the primary goal of the data science lifecycle?",
+      "options": {
+        "A": "To extract knowledge and insights from data",
+        "B": "To create predictive models for future outcomes",
+        "C": "To clean and preprocess data for analysis",
+        "D": "To visualize data for business stakeholders"
+      },
+      "answer": "A",
+      "explanation": "The primary goal of the data science lifecycle is to extract knowledge and insights from data and turn them into meaningful actions for the business."
+    },
+    {
+      "question": "What type of analytics is concerned with understanding what is happening in the business?",
+      "options": {
+        "A": "Descriptive analytics",
+        "B": "Diagnostic analytics",
+        "C": "Predictive analytics",
+        "D": "Prescriptive analytics"
+      },
+      "answer": "A",
+      "explanation": "Descriptive analytics aims to understand what is happening in the business by analyzing historical data."
+    }
+  ],
+  "cmap_data": {
+    "title": "Data Science Lecture Concept Map",
+    "nodes": [
+      {
+        "id": "n1",
+        "label": "Data Science",
+        "type": "main"
+      },
+      {
+        "id": "n2",
+        "label": "Computer Science",
+        "type": "sub"
+      },
+      {
+        "id": "n3",
+        "label": "Mathematics",
+        "type": "sub"
+      },
+      {
+        "id": "n4",
+        "label": "Business Expertise",
+        "type": "sub"
+      },
+      {
+        "id": "n5",
+        "label": "Predictive Analytics",
+        "type": "sub"
+      },
+      {
+        "id": "n6",
+        "label": "Descriptive Analytics",
+        "type": "sub"
+      },
+      {
+        "id": "n7",
+        "label": "Diagnostic Analytics",
+        "type": "sub"
+      },
+      {
+        "id": "n8",
+        "label": "Prescriptive Analytics",
+        "type": "sub"
+      },
+      {
+        "id": "n9",
+        "label": "Data Mining",
+        "type": "detail"
+      },
+      {
+        "id": "n10",
+        "label": "Data Cleaning",
+        "type": "detail"
+      },
+      {
+        "id": "n11",
+        "label": "Exploration",
+        "type": "detail"
+      },
+      {
+        "id": "n12",
+        "label": "Machine Learning",
+        "type": "detail"
+      },
+      {
+        "id": "n13",
+        "label": "Visualization",
+        "type": "detail"
+      },
+      {
+        "id": "n14",
+        "label": "Business Analyst",
+        "type": "detail"
+      },
+      {
+        "id": "n15",
+        "label": "Data Engineer",
+        "type": "detail"
+      },
+      {
+        "id": "n16",
+        "label": "Data Scientist",
+        "type": "detail"
+      }
+    ],
+    "edges": [
+      {
+        "from": "n1",
+        "to": "n2",
+        "label": "is part of"
+      },
+      {
+        "from": "n1",
+        "to": "n3",
+        "label": "is part of"
+      },
+      {
+        "from": "n1",
+        "to": "n4",
+        "label": "is part of"
+      },
+      {
+        "from": "n1",
+        "to": "n5",
+        "label": "includes"
+      },
+      {
+        "from": "n1",
+        "to": "n6",
+        "label": "includes"
+      },
+      {
+        "from": "n1",
+        "to": "n7",
+        "label": "includes"
+      },
+      {
+        "from": "n1",
+        "to": "n8",
+        "label": "includes"
+      },
+      {
+        "from": "n5",
+        "to": "n12",
+        "label": "uses"
+      },
+      {
+        "from": "n6",
+        "to": "n9",
+        "label": "involves"
+      },
+      {
+        "from": "n7",
+        "to": "n9",
+        "label": "involves"
+      },
+      {
+        "from": "n8",
+        "to": "n12",
+        "label": "uses"
+      },
+      {
+        "from": "n9",
+        "to": "n10",
+        "label": "follows"
+      },
+      {
+        "from": "n10",
+        "to": "n11",
+        "label": "follows"
+      },
+      {
+        "from": "n11",
+        "to": "n12",
+        "label": "uses"
+      },
+      {
+        "from": "n12",
+        "to": "n13",
+        "label": "follows"
+      },
+      {
+        "from": "n13",
+        "to": "n1",
+        "label": "results in"
+      },
+      {
+        "from": "n14",
+        "to": "n1",
+        "label": "involved in"
+      },
+      {
+        "from": "n15",
+        "to": "n1",
+        "label": "involved in"
+      },
+      {
+        "from": "n16",
+        "to": "n1",
+        "label": "involved in"
+      }
+    ],
+    "mermaid": "graph TD\n    n1[\"Data Science\"]\n    n2[\"Computer Science\"]\n    n3[\"Mathematics\"]\n    n4[\"Business Expertise\"]\n    n5[\"Predictive Analytics\"]\n    n6[\"Descriptive Analytics\"]\n    n7[\"Diagnostic Analytics\"]\n    n8[\"Prescriptive Analytics\"]\n    n9[\"Data Mining\"]\n    n10[\"Data Cleaning\"]\n    n11[\"Exploration\"]\n    n12[\"Machine Learning\"]\n    n13[\"Visualization\"]\n    n14[\"Business Analyst\"]\n    n15[\"Data Engineer\"]\n    n16[\"Data Scientist\"]\n    n1 -->|is part of| n2\n    n1 -->|is part of| n3\n    n1 -->|is part of| n4\n    n1 -->|includes| n5\n    n1 -->|includes| n6\n    n1 -->|includes| n7\n    n1 -->|includes| n8\n    n5 -->|uses| n12\n    n6 -->|involves| n9\n    n7 -->|involves| n9\n    n8 -->|uses| n12\n    n9 -->|follows| n10\n    n10 -->|follows| n11\n    n11 -->|uses| n12\n    n12 -->|follows| n13\n    n13 -->|results in| n1\n    n14 -->|involved in| n1\n    n15 -->|involved in| n1\n    n16 -->|involved in| n1"
+  },
+  "keyframe_metadata": [
+    {
+      "timestamp": "00:55",
+      "frame_index": 1673,
+      "confidence_score": 4.769320057666258,
+      "file_name": "01_frame_01673.jpg",
+      "file_path": "summaries\\keyframes\\01_frame_01673.jpg",
+      "video_type": "talking_head"
+    },
+    {
+      "timestamp": "01:56",
+      "frame_index": 3493,
+      "confidence_score": 5.619628178464758,
+      "file_name": "02_frame_03493.jpg",
+      "file_path": "summaries\\keyframes\\02_frame_03493.jpg",
+      "video_type": "talking_head"
+    },
+    {
+      "timestamp": "02:56",
+      "frame_index": 5299,
+      "confidence_score": 6.127151101742935,
+      "file_name": "03_frame_05299.jpg",
+      "file_path": "summaries\\keyframes\\03_frame_05299.jpg",
+      "video_type": "talking_head"
+    },
+    {
+      "timestamp": "03:56",
+      "frame_index": 7084,
+      "confidence_score": 6.9286688323328365,
+      "file_name": "04_frame_07084.jpg",
+      "file_path": "summaries\\keyframes\\04_frame_07084.jpg",
+      "video_type": "talking_head"
+    },
+    {
+      "timestamp": "04:57",
+      "frame_index": 8918,
+      "confidence_score": 7.123609884238523,
+      "file_name": "05_frame_08918.jpg",
+      "file_path": "summaries\\keyframes\\05_frame_08918.jpg",
+      "video_type": "talking_head"
+    },
+    {
+      "timestamp": "05:55",
+      "frame_index": 10640,
+      "confidence_score": 7.37636656302174,
+      "file_name": "06_frame_10640.jpg",
+      "file_path": "summaries\\keyframes\\06_frame_10640.jpg",
+      "video_type": "talking_head"
+    },
+    {
+      "timestamp": "06:59",
+      "frame_index": 12558,
+      "confidence_score": 7.972066816883027,
+      "file_name": "07_frame_12558.jpg",
+      "file_path": "summaries\\keyframes\\07_frame_12558.jpg",
+      "video_type": "talking_head"
+    },
+    {
+      "timestamp": "07:06",
+      "frame_index": 12768,
+      "confidence_score": 8.107285530028758,
+      "file_name": "08_frame_12768.jpg",
+      "file_path": "summaries\\keyframes\\08_frame_12768.jpg",
+      "video_type": "talking_head"
+    }
+  ],
+  "video_title": "What is Data Science"
+}

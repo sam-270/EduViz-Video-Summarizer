@@ -10,16 +10,30 @@ __pycache__/
 *$py.class
 *.so
 .pytest_cache/
+
+# Heavy model weights & temp media (>100MB or runtime temp)
 *.pth
 *.pt
-
-# Project Specific Data/Outputs
-input_videos/
-summaries/
+temp_audio.*
 temp_yt_video/
+input_videos/
+app/services/keyframe_extractor/temp/
+app/services/keyframe_extractor/input_videos/
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.wav
+*.mp3
+
+# Keep pre-processed lightweight demo cache (summaries/cache), ignore bulky videos/other summaries
+summaries/*
+!summaries/cache/
+
 *.db
 *.sqlite3
 evaluation_report.json
+requirements_backup.txt
 
 # Streamlit
 .streamlit/credentials.toml

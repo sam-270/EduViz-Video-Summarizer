@@ -1,0 +1,26 @@
+[
+    {
+        "timestamp": "00:34",
+        "frame_index": 852,
+        "confidence_score": 8.56675057294154,
+        "file_name": "01_frame_00852.jpg",
+        "file_path": "summaries\\keyframes\\01_frame_00852.jpg",
+        "video_type": "slides"
+    },
+    {
+        "timestamp": "01:28",
+        "frame_index": 2202,
+        "confidence_score": 8.86057905537512,
+        "file_name": "02_frame_02202.jpg",
+        "file_path": "summaries\\keyframes\\02_frame_02202.jpg",
+        "video_type": "slides"
+    },
+    {
+        "timestamp": "02:53",
+        "frame_index": 4326,
+        "confidence_score": 9.399146338758944,
+        "file_name": "03_frame_04326.jpg",
+        "file_path": "summaries\\keyframes\\03_frame_04326.jpg",
+        "video_type": "slides"
+    }
+]

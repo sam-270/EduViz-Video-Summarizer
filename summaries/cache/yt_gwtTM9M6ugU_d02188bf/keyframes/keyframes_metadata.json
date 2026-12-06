@@ -1,0 +1,42 @@
+[
+    {
+        "timestamp": "00:35",
+        "frame_index": 564,
+        "confidence_score": 13.689336406294206,
+        "file_name": "01_frame_00564.jpg",
+        "file_path": "summaries\\keyframes\\01_frame_00564.jpg",
+        "video_type": "slides"
+    },
+    {
+        "timestamp": "01:59",
+        "frame_index": 1928,
+        "confidence_score": 15.144431612735389,
+        "file_name": "02_frame_01928.jpg",
+        "file_path": "summaries\\keyframes\\02_frame_01928.jpg",
+        "video_type": "slides"
+    },
+    {
+        "timestamp": "03:57",
+        "frame_index": 3816,
+        "confidence_score": 15.373650211564755,
+        "file_name": "03_frame_03816.jpg",
+        "file_path": "summaries\\keyframes\\03_frame_03816.jpg",
+        "video_type": "slides"
+    },
+    {
+        "timestamp": "04:34",
+        "frame_index": 4412,
+        "confidence_score": 14.517830124367396,
+        "file_name": "04_frame_04412.jpg",
+        "file_path": "summaries\\keyframes\\04_frame_04412.jpg",
+        "video_type": "slides"
+    },
+    {
+        "timestamp": "05:48",
+        "frame_index": 5600,
+        "confidence_score": 12.594759719406637,
+        "file_name": "05_frame_05600.jpg",
+        "file_path": "summaries\\keyframes\\05_frame_05600.jpg",
+        "video_type": "slides"
+    }
+]

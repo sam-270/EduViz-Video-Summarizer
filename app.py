@@ -290,6 +290,34 @@ if "is_youtube" not in st.session_state:
 # ================= SIDEBAR ==================
 with st.sidebar:
     st.markdown("## ⚙️ Configuration")
+
+    # ─── 0. INSTANT PRE-PROCESSED DEMOS (1-Click Interview Mode) ───
+    from app.services import cache as _demo_cache
+    _cached_demos = _demo_cache.get_all_cached_videos()
+    if _cached_demos:
+        st.markdown("### ⚡ Instant Sample Lectures")
+        _demo_titles = {d["key"]: d["title"] for d in _cached_demos}
+        _selected_demo_key = st.selectbox(
+            "Load pre-analyzed lecture:",
+            options=[d["key"] for d in _cached_demos],
+            format_func=lambda k: _demo_titles[k],
+            key="demo_selector",
+        )
+        if st.button("⚡ Load Sample Lecture", use_container_width=True):
+            _loaded = _demo_cache.get_cached_result(_selected_demo_key)
+            if _loaded:
+                st.session_state.processed_data = _loaded
+                st.session_state.messages = []
+                st.session_state.video_start_time = 0
+                if _selected_demo_key.startswith("yt_"):
+                    _yt_id = _selected_demo_key[3:].rsplit("_", 1)[0]
+                    st.session_state.video_path = f"https://www.youtube.com/watch?v={_yt_id}"
+                    st.session_state.is_youtube = True
+                else:
+                    st.session_state.video_path = None
+                    st.session_state.is_youtube = False
+                st.rerun()
+        st.markdown("---")
     
     # ─── 1. CORE INPUT ───
     st.subheader("Input Source")
@@ -579,7 +607,7 @@ if st.session_state.processing:
 
 # ================= DISPLAY RESULTS ==================
 if not st.session_state.processed_data and not st.session_state.processing:
-    st.info("👈 Configure your settings in the sidebar and click **🚀 Process Video** to begin!")
+    st.info("👈 Click **⚡ Load Sample Lecture** in the sidebar for an instant 1-second demo, or paste a YouTube URL / upload a video!")
 
 elif st.session_state.processed_data:
     data = st.session_state.processed_data

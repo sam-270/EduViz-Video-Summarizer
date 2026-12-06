@@ -1,0 +1,66 @@
+[
+    {
+        "timestamp": "00:55",
+        "frame_index": 1673,
+        "confidence_score": 4.769320057666258,
+        "file_name": "01_frame_01673.jpg",
+        "file_path": "summaries\\keyframes\\01_frame_01673.jpg",
+        "video_type": "talking_head"
+    },
+    {
+        "timestamp": "01:56",
+        "frame_index": 3493,
+        "confidence_score": 5.619628178464758,
+        "file_name": "02_frame_03493.jpg",
+        "file_path": "summaries\\keyframes\\02_frame_03493.jpg",
+        "video_type": "talking_head"
+    },
+    {
+        "timestamp": "02:56",
+        "frame_index": 5299,
+        "confidence_score": 6.127151101742935,
+        "file_name": "03_frame_05299.jpg",
+        "file_path": "summaries\\keyframes\\03_frame_05299.jpg",
+        "video_type": "talking_head"
+    },
+    {
+        "timestamp": "03:56",
+        "frame_index": 7084,
+        "confidence_score": 6.9286688323328365,
+        "file_name": "04_frame_07084.jpg",
+        "file_path": "summaries\\keyframes\\04_frame_07084.jpg",
+        "video_type": "talking_head"
+    },
+    {
+        "timestamp": "04:57",
+        "frame_index": 8918,
+        "confidence_score": 7.123609884238523,
+        "file_name": "05_frame_08918.jpg",
+        "file_path": "summaries\\keyframes\\05_frame_08918.jpg",
+        "video_type": "talking_head"
+    },
+    {
+        "timestamp": "05:55",
+        "frame_index": 10640,
+        "confidence_score": 7.37636656302174,
+        "file_name": "06_frame_10640.jpg",
+        "file_path": "summaries\\keyframes\\06_frame_10640.jpg",
+        "video_type": "talking_head"
+    },
+    {
+        "timestamp": "06:59",
+        "frame_index": 12558,
+        "confidence_score": 7.972066816883027,
+        "file_name": "07_frame_12558.jpg",
+        "file_path": "summaries\\keyframes\\07_frame_12558.jpg",
+        "video_type": "talking_head"
+    },
+    {
+        "timestamp": "07:06",
+        "frame_index": 12768,
+        "confidence_score": 8.107285530028758,
+        "file_name": "08_frame_12768.jpg",
+        "file_path": "summaries\\keyframes\\08_frame_12768.jpg",
+        "video_type": "talking_head"
+    }
+]

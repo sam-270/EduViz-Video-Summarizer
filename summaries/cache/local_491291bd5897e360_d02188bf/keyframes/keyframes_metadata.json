@@ -1,0 +1,50 @@
+[
+    {
+        "timestamp": "00:18",
+        "frame_index": 553,
+        "confidence_score": 10.600808322800894,
+        "file_name": "01_frame_00553.jpg",
+        "file_path": "summaries\\keyframes\\01_frame_00553.jpg",
+        "video_type": "animation"
+    },
+    {
+        "timestamp": "01:53",
+        "frame_index": 3402,
+        "confidence_score": 8.53911591718268,
+        "file_name": "02_frame_03402.jpg",
+        "file_path": "summaries\\keyframes\\02_frame_03402.jpg",
+        "video_type": "animation"
+    },
+    {
+        "timestamp": "02:30",
+        "frame_index": 4501,
+        "confidence_score": 8.837521470603797,
+        "file_name": "03_frame_04501.jpg",
+        "file_path": "summaries\\keyframes\\03_frame_04501.jpg",
+        "video_type": "animation"
+    },
+    {
+        "timestamp": "03:48",
+        "frame_index": 6839,
+        "confidence_score": 12.913589567024552,
+        "file_name": "04_frame_06839.jpg",
+        "file_path": "summaries\\keyframes\\04_frame_06839.jpg",
+        "video_type": "animation"
+    },
+    {
+        "timestamp": "04:30",
+        "frame_index": 8120,
+        "confidence_score": 9.184991358154603,
+        "file_name": "05_frame_08120.jpg",
+        "file_path": "summaries\\keyframes\\05_frame_08120.jpg",
+        "video_type": "animation"
+    },
+    {
+        "timestamp": "05:12",
+        "frame_index": 9380,
+        "confidence_score": 12.71600010443009,
+        "file_name": "06_frame_09380.jpg",
+        "file_path": "summaries\\keyframes\\06_frame_09380.jpg",
+        "video_type": "animation"
+    }
+]

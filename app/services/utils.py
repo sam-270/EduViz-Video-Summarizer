@@ -4,7 +4,6 @@ Handles audio extraction, file management, and formatting.
 """
 import os
 import logging
-from moviepy.editor import VideoFileClip
 
 logger = logging.getLogger(__name__)
 

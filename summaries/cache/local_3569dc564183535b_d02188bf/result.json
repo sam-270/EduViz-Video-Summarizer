@@ -1,0 +1,449 @@
+{
+  "transcript": ", welcome to lecture 5 of the course on deep learning and so today we will look at some variance of gradient descent., we will just quickly do a recap of gradient descent and then look at some variance of it or some ways of improving it which is momentum based gradient descent, Nesterov accelerated gradient descent, Stochastic gradient descent, Adagrad, RMS prop and Adam ok., just to set the context right., we started with this gradient descent algorithm for a single sigmoid neuron and then we saw how to extend it to a network of neurons with back propagation right., we realized that all we need is a gradients or the partial derivatives with respect to all the weights and biases. Once we compute that we can just use the gradient descent update rule right. Now today what we are going to see is are there better update rules which lead to faster conversion or better performance in various ways right. So that is why we are going to look at all these different variants or methods of improving on gradient descent ok. So that is the context. I will just quickly rush through ok. So for most of the lecture I have borrowed ideas from the videos by Ryan Harris on Visualized Backpropagation and some content is based on this course by Andrew Karpathy and others where I talk about some tips for learning rate and so on. So you can just look at those also. Ok so we will just quickly rush through the first two modules which we have already done which was we were interested in learning the weights and param biases for this very toy network with just one input and one output and we started by doing something known as guesswork where we were just trying to adjust these weights and biases by hand and we realized that it is clearly not good and but we still try to do a very smart guesswork where we were driven by this loss function which was telling us whether this guess the current guess is better than the previous guess or not and we just kept following our guesswork and try to reach to some solution and for this toy network it was very easy to do that and what we were actually doing is there is this error surface which exists which can be plotted for all possible values of w comma b and what we were trying to do with this guess work is trying to find our path over this error surface. So that we enter into the better regions. So red is bad blue is good ok. The darker the shade of blue the better and this of course becomes intractable when you many parameters and so on., we wanted to have a better way of navigating the error surface., this is exactly what we were doing with the guesswork algorithm., then this better way actually we realized that we could arrive at it from a very principled solution from starting from Taylor series and we went through this derivative where we finally came up with this rule that move in the direction opposite to the gradient right., that is the rule that we have been sticking to since then and we also along the way realize some of these things which we defined carefully which was what is what exactly this quantity means right, which is the partial derivative with respect to w evaluated at a particular weight comma bias configuration right, because this is an iterative process you are at a certain value of weight and bias and you need to change it from there ok. And we then created an algorithm out of this and when we ran this we actually derived the full derivative and so on and then when we finally ran this algorithm., this is where now I will slow down., when we ran this algorithm., let us see what was happening here right., I will just start the algorithm from the beginning ok., we are now going to run this code and you tell me something that you observe ok., I am just clicking., there is no change in the pace at which I am clicking this right., every click of this is one time step and I am just continuously clicking this ok. I will start now. Do you observe something? Are you, are you, are you? Ok. It was initially slow then suddenly picked up and then it again became slow. Why did this happen? The slope is small ok. Why ok. How many of you completely understand why this slow and fast movement was there? Please raise your hands. Good., that is what we will focus on now right., we will try to see this. So we will I hope this has been fixed ok So let us take a simple function which is f of x equal to x square plus 1 right this is how it will look right ok Now in these portions of the curve, the curve is actually very steep right and in these portions the curve is a bit gentle and of course, it becomes very gentle over here right. All of you can see the pen marks properly right ok., now let us see what this means right the steep and fast and small., let us look at a region which is steep ok. Now what I am going to do is I am going to change my x by 1 ok. I moved my x from 1 to 2 how much did my y change all you need to do is just substitute it in this formula right for 2 it evaluates to 5 1 it evaluates to 2., when you move from 1 to 2 your function changed from 2 to 5 ok., there is a large change in the function for 1 unit change in your value of x everyone sees that ok. Now, let me do the same at a gentle portion of the curve I will do it here. Now when I changed the x by 1 unit again 1 unit right it is the same change which I did earlier I change from 0 to 1, how much did my y change? 1. 1 ok. Now, actually what is this quantity? Delta y 1 by delta x 1. It is a slope. It is a slope, it is the. Derivative. Derivative at that point right., what are you inferring from this? What happens to the derivative when you are at steep slopes? High. Derivative is? High because the change in y is much faster than the change in x. What happens to the derivative when you are at the gentle slopes? Smaller. Smaller because the change in y is small or relatively smaller as compared to the change in x or it could also be same, but there is these two are relatively different is what I am trying to impress upon right. And, that means the derivatives at the steep slopes are larger in magnitude whereas, for the gentle slopes they are smaller in magnitude. Now, can you relate it to the observation that you had on the previous slide When we were at the plateau it was a very dash slope gentle slope What would the derivatives be Small Now what are our updates You have w is equal to w minus The derivative. The derivative right. Now, if the derivative is small what will happen to the updates? They will be small. What would happen if the derivative is large? The updates would be large. large therefore in the gentle areas you were moving slowly and in the steep areas you are moving fast ok. You get this picture very clearly now this is going to be the basis of a lot of things that we do today., it is very essential to that you understand this perfectly ok. All of you get this properly ok cool. Now, you might say that ok this was only that special point again right I always get those questions., let us see what happens if you start from a different point right., now again the same gradient descent algorithm I am going to run, but instead of starting at this point which was my random initialization, I just happen to choose a very different random initialization which is here ok. Everyone sees that ok. Now, let us see what happens. What do you expect initially? Fast movement because the steep the slope is a bit steep. Now, what would happen? It will become slow because you have entered a gentle slope region and then again fast right., and then again it will become slow., see in this gentle region right the changes in w are so small that all your black points are actually indistinguishable from each other it is almost like a snakes body whereas in these steep slopes you can see a large change in the w right you can see gaps between the values of w right., this is irrespective of where you start from gentle means slow movement steep means fast movement ok that's the basis ok Thank you.",
+  "summary": "## Introduction to Gradient Descent\nThe lecture begins with a recap of gradient descent, a fundamental concept in deep learning. Gradient descent is an optimization algorithm used to minimize the loss function in a neural network. The goal is to find the optimal weights and biases that result in the lowest loss.\n\n### Variants of Gradient Descent\nThe lecture discusses various variants of gradient descent, including momentum-based gradient descent, Nesterov accelerated gradient descent, stochastic gradient descent, Adagrad, RMSprop, and Adam. These variants aim to improve the convergence rate and stability of the algorithm.\n\n## Understanding Gradient Descent\nThe lecturer explains that gradient descent is an iterative process that uses the partial derivatives of the loss function with respect to the weights and biases to update the parameters. The update rule is based on the principle of moving in the direction opposite to the gradient.\n\n### Error Surface\nThe lecturer introduces the concept of an error surface, which is a graphical representation of the loss function. The error surface has steep and gentle regions, and the gradient descent algorithm navigates this surface to find the optimal solution.\n\n### Derivatives and Slopes\nThe lecturer explains that the derivative of a function represents the slope of the curve at a given point. In the context of gradient descent, the derivative is used to update the parameters. The lecturer demonstrates how the slope of the curve affects the movement of the algorithm, with steep slopes resulting in fast movement and gentle slopes resulting in slow movement.",
+  "moments": [
+    {
+      "title": "Introduction to Topic",
+      "timestamp": 0.0,
+      "time": "00:00"
+    },
+    {
+      "title": "Gradient Descent Recap",
+      "timestamp": 19.0,
+      "time": "00:19"
+    },
+    {
+      "title": "Variants of Gradient Descent",
+      "timestamp": 29.0,
+      "time": "00:29"
+    },
+    {
+      "title": "Error Surface Concept",
+      "timestamp": 143.0,
+      "time": "02:23"
+    },
+    {
+      "title": "Derivatives and Slopes",
+      "timestamp": 259.0,
+      "time": "04:19"
+    },
+    {
+      "title": "Steep and Gentle Slopes",
+      "timestamp": 311.0,
+      "time": "05:11"
+    },
+    {
+      "title": "Update Rule",
+      "timestamp": 401.0,
+      "time": "06:41"
+    },
+    {
+      "title": "Conclusion",
+      "timestamp": 504.0,
+      "time": "08:24"
+    }
+  ],
+  "formulas": [
+    {
+      "type": "rule",
+      "name": "Gradient Descent Update Rule",
+      "content": "w = w - ∂f/∂w",
+      "explanation": "Updates the weights based on the negative gradient"
+    },
+    {
+      "type": "definition",
+      "name": "Partial Derivative",
+      "content": "∂f/∂w",
+      "explanation": "The derivative of a function f with respect to a variable w"
+    },
+    {
+      "type": "rule",
+      "name": "Momentum-Based Gradient Descent",
+      "content": "v = γv - α∂f/∂w, w = w + v",
+      "explanation": "Adds momentum to the gradient descent update rule"
+    },
+    {
+      "type": "rule",
+      "name": "Nesterov Accelerated Gradient Descent",
+      "content": "v = γv - α∂f/∂w, w = w + γv",
+      "explanation": "Modifies the momentum-based gradient descent update rule"
+    },
+    {
+      "type": "rule",
+      "name": "Stochastic Gradient Descent",
+      "content": "w = w - α∂f/∂w",
+      "explanation": "Updates the weights based on the negative gradient of a single example"
+    },
+    {
+      "type": "rule",
+      "name": "Adagrad",
+      "content": "w = w - α∂f/∂w / √(∑(∂f/∂w)²)",
+      "explanation": "Adaptively adjusts the learning rate based on the magnitude of the gradient"
+    },
+    {
+      "type": "rule",
+      "name": "RMSProp",
+      "content": "w = w - α∂f/∂w / √(∑(∂f/∂w)² + ε)",
+      "explanation": "Adds a small value ε to the denominator to prevent division by zero"
+    },
+    {
+      "type": "rule",
+      "name": "Adam",
+      "content": "w = w - α∂f/∂w / √(∑(∂f/∂w)² + ε)",
+      "explanation": "Combines the benefits of Adagrad and RMSProp"
+    },
+    {
+      "type": "definition",
+      "name": "Slope",
+      "content": "Δy / Δx",
+      "explanation": "The rate of change of a function with respect to its input"
+    },
+    {
+      "type": "rule",
+      "name": "Gradient Descent Convergence",
+      "content": "Fast movement in steep slopes, slow movement in gentle slopes",
+      "explanation": "The rate of convergence depends on the slope of the function"
+    }
+  ],
+  "mcqs": [
+    {
+      "question": "What is the main goal of the lecture?",
+      "options": {
+        "A": "To introduce a new neural network architecture",
+        "B": "To discuss various variants of gradient descent",
+        "C": "To explore the concept of backpropagation",
+        "D": "To analyze the performance of different optimizers"
+      },
+      "answer": "B",
+      "explanation": "The lecture focuses on discussing various variants of gradient descent to improve its performance."
+    },
+    {
+      "question": "What is the name of the algorithm that was initially used to adjust weights and biases by hand?",
+      "options": {
+        "A": "Guesswork",
+        "B": "Gradient Descent",
+        "C": "Backpropagation",
+        "D": "Stochastic Gradient Descent"
+      },
+      "answer": "A",
+      "explanation": "The algorithm used to adjust weights and biases by hand is called 'Guesswork'."
+    },
+    {
+      "question": "What happens to the derivative when the slope is steep?",
+      "options": {
+        "A": "It becomes smaller",
+        "B": "It remains the same",
+        "C": "It becomes larger",
+        "D": "It becomes negative"
+      },
+      "answer": "C",
+      "explanation": "The derivative becomes larger when the slope is steep because the change in y is much faster than the change in x."
+    },
+    {
+      "question": "What is the effect of a small derivative on the updates in gradient descent?",
+      "options": {
+        "A": "The updates become larger",
+        "B": "The updates become smaller",
+        "C": "The updates remain the same",
+        "D": "The updates become negative"
+      },
+      "answer": "B",
+      "explanation": "A small derivative results in smaller updates in gradient descent."
+    },
+    {
+      "question": "What happens to the movement of the algorithm when it enters a gentle slope region?",
+      "options": {
+        "A": "It becomes faster",
+        "B": "It remains the same",
+        "C": "It becomes slower",
+        "D": "It becomes more erratic"
+      },
+      "answer": "C",
+      "explanation": "The movement of the algorithm becomes slower when it enters a gentle slope region."
+    },
+    {
+      "question": "What is the basis of the observation that the algorithm moves slowly in gentle slope regions and quickly in steep slope regions?",
+      "options": {
+        "A": "The magnitude of the derivative",
+        "B": "The sign of the derivative",
+        "C": "The change in x",
+        "D": "The change in y"
+      },
+      "answer": "A",
+      "explanation": "The magnitude of the derivative is the basis of the observation that the algorithm moves slowly in gentle slope regions and quickly in steep slope regions."
+    },
+    {
+      "question": "What happens to the updates when the derivative is large?",
+      "options": {
+        "A": "They become smaller",
+        "B": "They remain the same",
+        "C": "They become larger",
+        "D": "They become negative"
+      },
+      "answer": "C",
+      "explanation": "The updates become larger when the derivative is large."
+    },
+    {
+      "question": "What is the effect of a different random initialization on the movement of the algorithm?",
+      "options": {
+        "A": "It becomes slower",
+        "B": "It remains the same",
+        "C": "It becomes faster",
+        "D": "It becomes more erratic"
+      },
+      "answer": "C",
+      "explanation": "A different random initialization can result in faster movement of the algorithm initially."
+    },
+    {
+      "question": "What is the relationship between the slope of the curve and the magnitude of the derivative?",
+      "options": {
+        "A": "The slope is smaller when the derivative is larger",
+        "B": "The slope is larger when the derivative is smaller",
+        "C": "The slope is smaller when the derivative is smaller",
+        "D": "The slope is larger when the derivative is larger"
+      },
+      "answer": "D",
+      "explanation": "The slope is larger when the derivative is larger."
+    },
+    {
+      "question": "What happens to the updates when the algorithm enters a gentle slope region?",
+      "options": {
+        "A": "They become larger",
+        "B": "They remain the same",
+        "C": "They become smaller",
+        "D": "They become negative"
+      },
+      "answer": "C",
+      "explanation": "The updates become smaller when the algorithm enters a gentle slope region."
+    }
+  ],
+  "cmap_data": {
+    "title": "Lecture Topic Overview",
+    "nodes": [
+      {
+        "id": "n1",
+        "label": "Gradient Descent",
+        "type": "main"
+      },
+      {
+        "id": "n2",
+        "label": "Gradient Descent Algorithm",
+        "type": "sub"
+      },
+      {
+        "id": "n3",
+        "label": "Gradient Descent Update Rule",
+        "type": "detail"
+      },
+      {
+        "id": "n4",
+        "label": "Momentum Based Gradient Descent",
+        "type": "sub"
+      },
+      {
+        "id": "n5",
+        "label": "Nesterov Accelerated Gradient Descent",
+        "type": "sub"
+      },
+      {
+        "id": "n6",
+        "label": "Stochastic Gradient Descent",
+        "type": "sub"
+      },
+      {
+        "id": "n7",
+        "label": "Adagrad",
+        "type": "sub"
+      },
+      {
+        "id": "n8",
+        "label": "RMS Prop",
+        "type": "sub"
+      },
+      {
+        "id": "n9",
+        "label": "Adam",
+        "type": "sub"
+      },
+      {
+        "id": "n10",
+        "label": "Loss Function",
+        "type": "sub"
+      },
+      {
+        "id": "n11",
+        "label": "Error Surface",
+        "type": "sub"
+      },
+      {
+        "id": "n12",
+        "label": "Steep Slopes",
+        "type": "detail"
+      },
+      {
+        "id": "n13",
+        "label": "Gentle Slopes",
+        "type": "detail"
+      },
+      {
+        "id": "n14",
+        "label": "Derivative",
+        "type": "detail"
+      },
+      {
+        "id": "n15",
+        "label": "Gradient Descent Variants",
+        "type": "main"
+      }
+    ],
+    "edges": [
+      {
+        "from": "n1",
+        "to": "n2",
+        "label": "is part of"
+      },
+      {
+        "from": "n2",
+        "to": "n3",
+        "label": "leads to"
+      },
+      {
+        "from": "n1",
+        "to": "n4",
+        "label": "is type of"
+      },
+      {
+        "from": "n1",
+        "to": "n5",
+        "label": "is type of"
+      },
+      {
+        "from": "n1",
+        "to": "n6",
+        "label": "is type of"
+      },
+      {
+        "from": "n1",
+        "to": "n7",
+        "label": "is type of"
+      },
+      {
+        "from": "n1",
+        "to": "n8",
+        "label": "is type of"
+      },
+      {
+        "from": "n1",
+        "to": "n9",
+        "label": "is type of"
+      },
+      {
+        "from": "n1",
+        "to": "n15",
+        "label": "contains"
+      },
+      {
+        "from": "n15",
+        "to": "n4",
+        "label": "is part of"
+      },
+      {
+        "from": "n15",
+        "to": "n5",
+        "label": "is part of"
+      },
+      {
+        "from": "n15",
+        "to": "n6",
+        "label": "is part of"
+      },
+      {
+        "from": "n15",
+        "to": "n7",
+        "label": "is part of"
+      },
+      {
+        "from": "n15",
+        "to": "n8",
+        "label": "is part of"
+      },
+      {
+        "from": "n15",
+        "to": "n9",
+        "label": "is part of"
+      },
+      {
+        "from": "n3",
+        "to": "n10",
+        "label": "depends on"
+      },
+      {
+        "from": "n3",
+        "to": "n11",
+        "label": "depends on"
+      },
+      {
+        "from": "n12",
+        "to": "n14",
+        "label": "is type of"
+      },
+      {
+        "from": "n13",
+        "to": "n14",
+        "label": "is type of"
+      }
+    ],
+    "mermaid": "graph TD\n    n1[\"Gradient Descent\"]\n    n2[\"Gradient Descent Algorithm\"]\n    n3[\"Gradient Descent Update Rule\"]\n    n4[\"Momentum Based Gradient Descent\"]\n    n5[\"Nesterov Accelerated Gradient Descent\"]\n    n6[\"Stochastic Gradient Descent\"]\n    n7[\"Adagrad\"]\n    n8[\"RMS Prop\"]\n    n9[\"Adam\"]\n    n10[\"Loss Function\"]\n    n11[\"Error Surface\"]\n    n12[\"Steep Slopes\"]\n    n13[\"Gentle Slopes\"]\n    n14[\"Derivative\"]\n    n15[\"Gradient Descent Variants\"]\n    n1 -->|is part of| n2\n    n2 -->|leads to| n3\n    n1 -->|is type of| n4\n    n1 -->|is type of| n5\n    n1 -->|is type of| n6\n    n1 -->|is type of| n7\n    n1 -->|is type of| n8\n    n1 -->|is type of| n9\n    n1 -->|contains| n15\n    n15 -->|is part of| n4\n    n15 -->|is part of| n5\n    n15 -->|is part of| n6\n    n15 -->|is part of| n7\n    n15 -->|is part of| n8\n    n15 -->|is part of| n9\n    n3 -->|depends on| n10\n    n3 -->|depends on| n11\n    n12 -->|is type of| n14\n    n13 -->|is type of| n14"
+  },
+  "keyframe_metadata": [
+    {
+      "timestamp": "00:41",
+      "frame_index": 1026,
+      "confidence_score": 10.691802006416008,
+      "file_name": "01_frame_01026.jpg",
+      "file_path": "summaries\\keyframes\\01_frame_01026.jpg",
+      "video_type": "slides"
+    },
+    {
+      "timestamp": "02:36",
+      "frame_index": 3918,
+      "confidence_score": 11.337360582610055,
+      "file_name": "02_frame_03918.jpg",
+      "file_path": "summaries\\keyframes\\02_frame_03918.jpg",
+      "video_type": "slides"
+    },
+    {
+      "timestamp": "03:59",
+      "frame_index": 5976,
+      "confidence_score": 11.174366275838068,
+      "file_name": "03_frame_05976.jpg",
+      "file_path": "summaries\\keyframes\\03_frame_05976.jpg",
+      "video_type": "slides"
+    },
+    {
+      "timestamp": "05:57",
+      "frame_index": 8934,
+      "confidence_score": 8.819910941643885,
+      "file_name": "04_frame_08934.jpg",
+      "file_path": "summaries\\keyframes\\04_frame_08934.jpg",
+      "video_type": "slides"
+    },
+    {
+      "timestamp": "07:21",
+      "frame_index": 11028,
+      "confidence_score": 10.39531286003723,
+      "file_name": "05_frame_11028.jpg",
+      "file_path": "summaries\\keyframes\\05_frame_11028.jpg",
+      "video_type": "slides"
+    },
+    {
+      "timestamp": "08:44",
+      "frame_index": 13104,
+      "confidence_score": 15.00596807877462,
+      "file_name": "06_frame_13104.jpg",
+      "file_path": "summaries\\keyframes\\06_frame_13104.jpg",
+      "video_type": "slides"
+    }
+  ],
+  "video_title": "dl"
+}

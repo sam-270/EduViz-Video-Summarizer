@@ -42,7 +42,7 @@ def _compress_audio(wav_path: str) -> str:
         logger.warning(f"ffmpeg compression failed: {e}")
         # If ffmpeg not available, try moviepy
         try:
-            from moviepy.editor import AudioFileClip
+            from moviepy import AudioFileClip
             logger.info("Using moviepy for compression...")
             clip = AudioFileClip(wav_path)
             clip.write_audiofile(mp3_path, fps=16000, nbytes=2, codec='libmp3lame', bitrate='64k',
