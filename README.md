@@ -1,5 +1,7 @@
 # EduViz: AI-Powered Multi-Modal Video Summarization
 
+[![🚀 Launch Live Streamlit App](https://img.shields.io/badge/🚀_Launch_Live_Streamlit_App-10B981?style=for-the-badge)](https://sami-eduviz.streamlit.app/)
+
 EduViz is an intelligent, multi-modal educational video summarization system that transforms long-form lecture videos into concise, interactive study materials. Built with a combination of Computer Vision, Deep Learning, and Natural Language Processing, EduViz extracts the most valuable visual frames and pairs them with high-quality AI-generated notes, quizzes, formulas, and concept maps.
 
 ![EduViz Dashboard](paper/dashboard.png)
@@ -37,7 +39,7 @@ Ensure you have the following installed to run EduViz locally:
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/YourUsername/EduViz-Video-Summarizer.git
+   git clone https://github.com/sam-270/EduViz-Video-Summarizer.git
    cd EduViz-Video-Summarizer
    ```
 
